@@ -60,15 +60,15 @@ function resolveCurriculumVersion(year, grade) {
 function resolveDataGrade({ hasPastYear1, hasPastYear2, hasScope, hasEvalPlan }) {
   const pastCount = (hasPastYear1 ? 1 : 0) + (hasPastYear2 ? 1 : 0);
   if (pastCount === 2 && hasScope && hasEvalPlan) {
-    return { grade: 'A', label: 'A등급 (2개년 기출 + 시험범위 + 평가계획)', note: '등급은 자료 확보 수준이며 적중률을 의미하지 않습니다.' };
+    return { grade: 'A', label: 'A등급 (2개년 기출 + 시험범위 + 평가계획)', note: '사용자가 표시한 자료의 입력 상태입니다. 실제 자료나 적중률을 확인한 것이 아닙니다.' };
   }
   if (pastCount === 1 && hasScope && hasEvalPlan) {
-    return { grade: 'B', label: 'B등급 (1개년 기출 + 시험범위 + 평가계획)', note: '등급은 자료 확보 수준이며 적중률을 의미하지 않습니다.' };
+    return { grade: 'B', label: 'B등급 (1개년 기출 + 시험범위 + 평가계획)', note: '사용자가 표시한 자료의 입력 상태입니다. 실제 자료나 적중률을 확인한 것이 아닙니다.' };
   }
   if (hasScope && hasEvalPlan) {
-    return { grade: 'C', label: 'C등급 (시험범위 + 평가계획)', note: '직전 기출 미확보 상태입니다. 빈도 추정 없이 성취기준 기반으로 출제합니다.' };
+    return { grade: 'C', label: 'C등급 (시험범위 + 평가계획)', note: '사용자가 표시한 자료의 입력 상태입니다. 실제 자료나 출제 빈도를 확인한 것이 아닙니다.' };
   }
-  return { grade: 'D', label: 'D등급 (교육과정 기반 표준형)', note: '확정 범위/평가계획 미확보 항목은 가정으로 표시되며 표준형으로 출제됩니다.' };
+  return { grade: 'D', label: 'D등급 (교육과정 기반 표준형)', note: '학교 자료를 자동 조회하지 않습니다. 선택한 단원의 내장 문항으로 출제합니다.' };
 }
 
 // 단원 및 성취기준 매핑 (교과 × 학년 × 학기)
@@ -629,13 +629,13 @@ function generateMathQuestion(grade, unitObj, difficulty, type, variantSeed = 0)
         stem: `연립방정식 { 2x + y = ${c1}, x - y = ${c2} } 의 해 (x, y)를 구하고, 그 해가 일차함수 y = ax - 1 의 그래프 위에 있을 때 상수 a의 값을 구하는 과정을 서술하시오.${tag}`,
         passage: null,
         choices: [],
-        answer: `x = ${x}, y = ${y}, a = ${((y + 1) / x).toFixed(2).replace(/\.00$/, '')}`,
+        answer: `x = ${x}, y = ${y}, a = ${(y + 1) % x === 0 ? (y + 1) / x : `${y + 1}/${x}`}`,
         explanation: `1) 두 식을 변끼리 더하면 3x = ${c1 + c2} 이므로 x = ${x}\n2) x = ${x}를 x - y = ${c2}에 대입하면 y = ${y}\n3) (${x}, ${y})를 y = ax - 1에 대입하면 ${y} = ${x}a - 1, 따라서 ${x}a = ${y + 1} 이므로 a = ${y + 1}/${x}`,
         wrongAnalysis: '가감법 적용 시 부호 실수 또는 순서쌍 (x, y)의 x, y 좌표를 바뀌어 대입하는 오류.',
         rubric: [
           { step: '1단계(연립방정식 풀이)', criteria: `가감법 또는 대입법으로 x = ${x}, y = ${y} 를 구함`, ratio: 0.5 },
           { step: '2단계(일차함수 대입)', criteria: `구한 해를 y = ax - 1에 대입하여 식을 세움`, ratio: 0.25 },
-          { step: '3단계(상수 a 도출)', criteria: `상수 a의 값을 기약분수 또는 정수로 정확히 구함`, ratio: 0.25 }
+          { step: '3단계(상수 a 도출)', criteria: `상수 a의 값을 정확한 분수 또는 정수로 구함`, ratio: 0.25 }
         ],
         keywords: [`x=${x}`, `y=${y}`, `a=`]
       };
@@ -669,7 +669,7 @@ function generateMathQuestion(grade, unitObj, difficulty, type, variantSeed = 0)
       const val = Math.pow(2, a) * Math.pow(3, b);
       const { choices, answer } = shuffleChoices(
         `2^${a} × 3^${b}`,
-        [`2^${a - 1} × 3^${b + 1}`, `2^${a + 1} × 3^${b - 1}`, `4 × 3^${b}`, `2^${a} × 9`]
+        [`2^${a - 1} × 3^${b + 1}`, `2^${a + 1} × 3^${b - 1}`, `2^${a + 2} × 3^${b}`, `2^${a} × 3^${b + 2}`]
       );
       return {
         stem: `자연수 ${val}을(를) 소인수분해한 결과로 옳은 것은?${tag}`,
@@ -706,7 +706,7 @@ function generateMathQuestion(grade, unitObj, difficulty, type, variantSeed = 0)
     const y0 = m * x0 + n;
     const { choices, answer } = shuffleChoices(
       `기울기 ${m}, y절편 ${n}`,
-      [`기울기 ${-m}, y절편 ${n}`, `기울기 ${m}, y절편 ${-n}`, `기울기 ${n}, y절편 ${m}`, `기울기 ${m + 1}, y절편 ${n - 1}`]
+      [`기울기 ${-m}, y절편 ${n}`, `기울기 ${m}, y절편 ${-n}`, `기울기 ${m + 2}, y절편 ${n}`, `기울기 ${m + 1}, y절편 ${n - 1}`]
     );
     return {
       stem: `일차함수 y = ${m}x ${n >= 0 ? '+ ' + n : '- ' + Math.abs(n)} 의 그래프에 대한 설명 중 기울기와 y절편을 바르게 짝지은 것은? (단, 그래프는 점 (${x0}, ${y0})을 지난다.)${tag}`,
@@ -748,7 +748,7 @@ function generateScienceQuestion(grade, unitObj, difficulty, type, variantSeed =
       const m = randInt(2, 6) * 10;
       const v = randInt(2, 5) * 5;
       return {
-        stem: `[가상 실험] 질량이 ${m}g인 고체 물체를 눈금실린더에 넣었더니 물의 부피가 ${v}mL만큼 증가하였다. 이 물체의 밀도(g/cm³)를 구하는 식과 값을 쓰고, 같은 물질로 만든 질량 ${m * 2}g인 물체의 밀도는 어떻게 되는지 과학적 근거를 들어 서술하시오.${tag}`,
+        stem: `[가상 실험] 질량이 ${m}g인 고체 물체를 눈금실린더에 넣었더니 물의 부피가 ${v}mL만큼 증가하였다. 이 물체의 밀도(g/cm³)를 구하는 식과 값(필요하면 소수 셋째 자리에서 반올림)을 쓰고, 같은 물질로 만든 질량 ${m * 2}g인 물체의 밀도는 어떻게 되는지 과학적 근거를 들어 서술하시오.${tag}`,
         passage: null,
         choices: [],
         answer: `밀도 = ${m}/${v} = ${(m / v).toFixed(2).replace(/\.00$/, '')} g/cm³, 질량이 2배가 되어도 밀도는 물질의 특성이므로 변하지 않고 같다.`,
@@ -829,7 +829,7 @@ function generateScienceQuestion(grade, unitObj, difficulty, type, variantSeed =
     const q = (m / 1000) * c * dt;
     const { choices, answer } = shuffleChoices(
       `${q.toFixed(1).replace(/\.0$/, '')} kcal`,
-      [`${(q * 2).toFixed(1).replace(/\.0$/, '')} kcal`, `${(q * 10).toFixed(1).replace(/\.0$/, '')} kcal`, `${(dt).toFixed(1).replace(/\.0$/, '')} kcal`, `${(m / 100).toFixed(1).replace(/\.0$/, '')} kcal`]
+      [`${(q / 2).toFixed(2).replace(/0+$/, '').replace(/\.$/, '')} kcal`, `${q * 2} kcal`, `${q * 10} kcal`, `${q * 100} kcal`]
     );
     return {
       stem: `[가상 실험] 물 ${m}g(비열 1 kcal/(kg·℃))의 온도를 ${dt}℃ 높이는 데 필요한 열량은?${tag}`,
@@ -1038,39 +1038,78 @@ const STATIC_TEMPLATES = {
   }
 };
 
-function buildQuestionItem({ number, subject, grade, unitObj, difficulty, type, score, sourceId, variantSeed = 0 }) {
-  let payload;
-  if (subject === 'MA') {
-    payload = generateMathQuestion(grade, unitObj, difficulty, type, variantSeed);
-  } else if (subject === 'SC') {
-    payload = generateScienceQuestion(grade, unitObj, difficulty, type, variantSeed);
-  } else {
-    const pool = STATIC_TEMPLATES[subject]?.[type] || STATIC_TEMPLATES.KR[type];
-    const picked = pool[(number + variantSeed) % pool.length];
-    if (type === '객관식') {
-      const shuffled = shuffleChoices(picked.correct, picked.distractors);
-      payload = {
-        stem: `${picked.stem}${variantSeed > 0 ? ` [변형 ${variantSeed}]` : ''}`,
-        passage: picked.passage,
-        choices: shuffled.choices,
-        answer: shuffled.answer,
-        explanation: picked.explanation,
-        wrongAnalysis: picked.wrongAnalysis,
-        rubric: []
-      };
-    } else {
-      payload = {
-        stem: `${picked.stem}${variantSeed > 0 ? ` [변형 ${variantSeed}]` : ''}`,
-        passage: picked.passage,
-        choices: [],
-        answer: picked.answer,
-        explanation: picked.explanation,
-        wrongAnalysis: picked.wrongAnalysis,
-        rubric: picked.rubric,
-        keywords: picked.keywords
-      };
-    }
+// Only explicitly reviewed unit/type pairs can generate an exam.
+const UNIT_TEMPLATES = {
+  MA: {
+    '[9수01-01]': { 객관식: { kind: 'math', grade: 1, difficulty: '하' } },
+    '[9수02-01]': { 서술형: { kind: 'math', grade: 1 } },
+    '[9수02-11]': { 객관식: { kind: 'math', grade: 2 }, 서술형: { kind: 'math', grade: 2 } },
+    '[9수03-13]': { 객관식: { kind: 'pythagoras' }, 서술형: { kind: 'pythagoras' } }
+  },
+  SC: {
+    '[9과03-01]': { 객관식: { kind: 'science', grade: 1 } },
+    '[9과09-01]': { 서술형: { kind: 'science', grade: 2 } },
+    '[9과13-01]': { 서술형: { kind: 'science', grade: 1 } },
+    '[9과15-01]': { 객관식: { kind: 'science', grade: 2 } },
+    '[9과16-01]': { 서술형: { kind: 'science', grade: 3 } },
+    '[9과18-01]': { 객관식: { kind: 'science', grade: 3 } }
   }
+};
+
+function supportedTypes(subject, code) {
+  return Object.keys(UNIT_TEMPLATES[subject]?.[code] || {});
+}
+
+function pythagorasQuestion(number, type, variantSeed) {
+  const triples = [[3,4,5], [5,12,13], [8,15,17], [7,24,25], [20,21,29], [12,35,37], [9,40,41], [28,45,53], [11,60,61], [16,63,65]];
+  const variant = number - 1 + variantSeed;
+  const scale = 1 + Math.floor(variant / triples.length);
+  const [a, b, c] = triples[variant % triples.length].map((n) => n * scale);
+  const scenario = type === '서술형' ? 3 : variant % 4;
+  let stem, answerValue, equation;
+  if (scenario === 0) {
+    stem = `직각삼각형의 직각을 끼는 두 변의 길이가 각각 ${a}cm, ${b}cm이다. 빗변의 길이는?`;
+    answerValue = c;
+    equation = `${a}² + ${b}² = ${c*c}`;
+  } else if (scenario === 1) {
+    stem = `직각삼각형의 빗변이 ${c}cm이고 직각을 끼는 한 변이 ${a}cm이다. 나머지 변의 길이는?`;
+    answerValue = b;
+    equation = `${c}² − ${a}² = ${b*b}`;
+  } else if (scenario === 2) {
+    stem = `가로 ${a}cm, 세로 ${b}cm인 직사각형에서 서로 마주 보는 두 꼭짓점을 잇는 대각선의 길이는?`;
+    answerValue = c;
+    equation = `${a}² + ${b}² = ${c*c}`;
+  } else {
+    stem = `길이가 ${c}cm인 모형 사다리를 수직인 벽에 기대었더니 사다리의 아랫부분은 벽에서 수평으로 ${a}cm 떨어져 있다. 사다리 윗부분의 높이${type === '서술형' ? '를 구하고, 피타고라스 정리를 이용한 풀이 과정을 서술하시오.' : '는?'}`;
+    answerValue = b;
+    equation = `${c}² − ${a}² = ${b*b}`;
+  }
+  const explanation = `직각삼각형에서 피타고라스 정리를 적용하면 구하는 길이의 제곱은 ${equation}이다. 길이는 양수이므로 ${answerValue}cm이다.`;
+  const wrongAnalysis = '빗변이 어느 변인지 먼저 확인하고, 변의 길이와 길이의 제곱을 구별한다.';
+  if (type === '객관식') {
+    const choices = shuffleChoices(`${answerValue} cm`, [-2, -1, 1, 2].map((offset) => `${answerValue + offset} cm`));
+    return { stem, passage: null, ...choices, explanation, wrongAnalysis, rubric: [] };
+  }
+  return {
+    stem, passage: null, choices: [], answer: `${answerValue} cm`, explanation, wrongAnalysis,
+    rubric: [
+      { step: '직각삼각형 확인', criteria: '사다리가 빗변이고 벽과 바닥이 직각임을 설명함', ratio: 0.25 },
+      { step: '정리 적용', criteria: `높이의 제곱을 ${equation}(으)로 구함`, ratio: 0.5 },
+      { step: '높이 산출', criteria: `양의 제곱근을 취해 ${answerValue}cm를 구함`, ratio: 0.25 }
+    ],
+    keywords: ['피타고라스 정리', `${answerValue}cm`]
+  };
+}
+
+function buildQuestionItem({ number, subject, grade, unitObj, difficulty, type, score, sourceId, variantSeed = 0 }) {
+  const template = UNIT_TEMPLATES[subject]?.[unitObj.code]?.[type];
+  if (!template) throw new Error(`${unitObj.unit}: ${type} 문항 준비 중입니다.`);
+  const templateDifficulty = template.difficulty || difficulty;
+  const payload = template.kind === 'pythagoras'
+    ? pythagorasQuestion(number, type, variantSeed)
+    : template.kind === 'science'
+      ? generateScienceQuestion(template.grade, unitObj, templateDifficulty, type, variantSeed)
+      : generateMathQuestion(template.grade, unitObj, templateDifficulty, type, variantSeed);
 
   return {
     number,
@@ -1082,6 +1121,7 @@ function buildQuestionItem({ number, subject, grade, unitObj, difficulty, type, 
     difficulty,
     score,
     sourceId,
+    templateCode: unitObj.code,
     ...payload
   };
 }
@@ -1151,7 +1191,7 @@ function generateExam(input) {
 
   const hasPastYear1 = Boolean(input.hasPastYear1);
   const hasPastYear2 = Boolean(input.hasPastYear2);
-  const hasScope = Boolean(input.hasScope || customScope.length > 0);
+  const hasScope = Boolean(input.hasScope);
   const hasEvalPlan = Boolean(input.hasEvalPlan);
 
   // AX-02: 교육과정 버전 판별
@@ -1162,18 +1202,26 @@ function generateExam(input) {
   const subjectRule = SKILL_DESCRIPTIONS[subject]?.rule || '';
 
   // 단원 목록 확보
-  const allUnits = CURRICULUM_UNITS[subject]?.[grade]?.[semester] || CURRICULUM_UNITS.MA[1][1];
-  const selectedUnitIndices = Array.isArray(input.selectedUnitIndices) && input.selectedUnitIndices.length > 0
-    ? input.selectedUnitIndices.map(Number).filter((idx) => idx >= 0 && idx < allUnits.length)
-    : allUnits.map((_, i) => i);
+  const allUnits = CURRICULUM_UNITS[subject]?.[grade]?.[semester] || [];
+  const indices = Array.isArray(input.selectedUnitIndices) ? [...new Set(input.selectedUnitIndices.map(Number))] : [];
+  if (!indices.length || indices.some((idx) => !Number.isInteger(idx) || !allUnits[idx])) {
+    throw new Error('출제할 단원을 하나 이상 선택해 주세요.');
+  }
+  if (!Number.isInteger(mcCount) || !Number.isInteger(essayCount) || totalCount < 1) throw new Error('출제 문항 수를 확인해 주세요.');
+  const activeUnits = indices.map((idx) => allUnits[idx]);
+  const requestedTypes = [mcCount > 0 && '객관식', essayCount > 0 && '서술형'].filter(Boolean);
+  const missing = activeUnits.flatMap((u) => requestedTypes
+    .filter((type) => !supportedTypes(subject, u.code).includes(type))
+    .map((type) => `${u.unit} (${type})`));
+  if (missing.length) {
+    throw new Error(`문항 준비 중: ${missing.join(', ')}. 준비된 단원과 문항 유형만 선택해 주세요. 다른 단원 문제로 대체하지 않습니다.`);
+  }
+  if (totalCount < activeUnits.length) {
+    throw new Error('모든 선택 단원에서 출제하려면 문항 수를 단원 수 이상으로 설정해 주세요.');
+  }
 
-  const activeUnits = selectedUnitIndices.length > 0
-    ? selectedUnitIndices.map((idx) => allUnits[idx])
-    : allUnits;
-
-  // AX-05: 시험 범위 정리
-  const scopeStatus = hasScope ? '확정 범위' : '가정 범위(표준형 전환)';
-  const scopeText = customScope || activeUnits.map((u) => `${u.unit} ${u.code}`).join(', ');
+  const scopeStatus = '선택 단원 · 학교 시험 범위 미검증';
+  const scopeText = activeUnits.map((u) => u.unit).join(', ');
 
   // AX-01~05: 자료 근거표
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -1184,7 +1232,7 @@ function generateExam(input) {
       title: `${region} ${schoolName} 교수학습 및 평가계획`,
       url: 'https://www.schoolinfo.go.kr/',
       checkedAt: todayStr,
-      status: hasEvalPlan ? '확보' : '미확보(표준형 적용)',
+      status: hasEvalPlan ? '사용자 표시(원문 미확인)' : '미확보(표준형 적용)',
       permission: '공공누리 / 학교알리미 공개자료'
     },
     {
@@ -1193,7 +1241,7 @@ function generateExam(input) {
       title: `NCIC ${curriculumVersion} 중학교 ${SUBJECT_NAMES[subject]} 성취기준`,
       url: 'https://www.ncic.re.kr/',
       checkedAt: todayStr,
-      status: '확보(내장 기준)',
+      status: '내장 단원표(공식 문서 자동 확인 안 함)',
       permission: '국가교육과정정보센터 공개 고시'
     },
     {
@@ -1202,7 +1250,7 @@ function generateExam(input) {
       title: `${year - 1}학년도 ${schoolName} ${grade}학년 ${semester}학기 ${examType}`,
       url: '합법적 공개자료 검색 기준',
       checkedAt: todayStr,
-      status: hasPastYear1 ? '확보' : '미확보(빈도 추정 금지)',
+      status: hasPastYear1 ? '사용자 표시(원문 미확인)' : '미확보(빈도 추정 금지)',
       permission: hasPastYear1 ? '학교 공개 기출' : '비공개·유출 자료 사용 금지'
     },
     {
@@ -1211,7 +1259,7 @@ function generateExam(input) {
       title: `${year - 2}학년도 ${schoolName} ${grade}학년 ${semester}학기 ${examType}`,
       url: '합법적 공개자료 검색 기준',
       checkedAt: todayStr,
-      status: hasPastYear2 ? '확보' : '미확보(빈도 추정 금지)',
+      status: hasPastYear2 ? '사용자 표시(원문 미확인)' : '미확보(빈도 추정 금지)',
       permission: hasPastYear2 ? '학교 공개 기출' : '비공개·유출 자료 사용 금지'
     },
     {
@@ -1236,7 +1284,7 @@ function generateExam(input) {
     const score = isEssay ? essayScores[i - mcCount] : mcScores[i];
     const unitObj = activeUnits[i % activeUnits.length];
     const difficulty = difficulties[i];
-    const sourceId = hasPastYear1 ? 'SRC-03' : 'SRC-02';
+    const sourceId = '내장 예제';
 
     const q = buildQuestionItem({
       number: i + 1,
@@ -1282,7 +1330,10 @@ function generateExam(input) {
       essayCount,
       totalScore: questions.reduce((acc, q) => acc + q.score, 0),
       scopeStatus,
-      scopeText
+      scopeText,
+      scopeMemo: customScope,
+      scopeCodes: activeUnits.map((u) => u.code),
+      scopeVersion: 2
     },
     dataGrade: dataGradeInfo,
     evidenceTable,
@@ -1291,20 +1342,25 @@ function generateExam(input) {
   };
 }
 
-function verifyExam({ questions }) {
+function verifyExam({ questions, activeUnits = [], subject }) {
   const totalScore = questions.reduce((sum, q) => sum + q.score, 0);
   const mcValid = questions
     .filter((q) => q.type === '객관식')
-    .every((q) => Array.isArray(q.choices) && q.choices.length === 5 && q.answer >= 1 && q.answer <= 5);
+    .every((q) => Array.isArray(q.choices) && q.choices.length === 5 && new Set(q.choices).size === 5 && q.answer >= 1 && q.answer <= 5);
   const essayValid = questions
     .filter((q) => q.type === '서술형')
     .every((q) => Array.isArray(q.rubric) && q.rubric.length > 0);
-  const scopeValid = questions.every((q) => Boolean(q.code && q.unit));
+  const selectedCodes = new Set(activeUnits.map((u) => u.code));
+  const seenCodes = new Set(questions.map((q) => q.code));
+  const scopeValid = selectedCodes.size > 0 &&
+    [...selectedCodes].every((code) => seenCodes.has(code)) &&
+    questions.every((q) => selectedCodes.has(q.code) && q.templateCode === q.code &&
+      supportedTypes(subject, q.code).includes(q.type));
 
   const checks = [
     { name: '배점 합계 100점 검증', passed: totalScore === 100, detail: `현재 총점: ${totalScore}점` },
-    { name: '시험 범위 및 성취기준 일치', passed: scopeValid, detail: '모든 문항에 단원 및 NCIC 성취기준 매핑 완료' },
-    { name: '객관식 5지선다 및 정답 유일성', passed: mcValid, detail: '모든 객관식 문항 5개 선지 및 단일 정답 확인' },
+    { name: '선택 단원과 문항 유형 대조', passed: scopeValid, detail: '프로그램의 단원별 문항 틀과 대조합니다. 학교 범위나 공식 성취기준 적합성을 인증하지 않습니다.' },
+    { name: '객관식 선지 형식 및 정답 번호', passed: mcValid, detail: '선지 5개, 문구 중복 여부 및 정답 번호 형식 확인' },
     { name: '서술형 핵심어·부분점수 채점표', passed: essayValid, detail: '모든 서술형 문항 단계별 부분점수 기준 포함' },
     { name: '출제자 외 독립 인적 검수', passed: false, detail: '미검수 (출제 프로그램 자동 검산 완료 / 최종 사용 전 교사·검수자 확인 권장)' }
   ];
@@ -1316,6 +1372,7 @@ function verifyExam({ questions }) {
 }
 
 function regenerateSingleQuestion(exam, questionNumber) {
+  if (exam.meta.scopeVersion !== 2) throw new Error('이전 시험지는 범위가 검증되지 않았습니다. 새로 출제해 주세요.');
   const idx = exam.questions.findIndex((q) => q.number === Number(questionNumber));
   if (idx === -1) return null;
   const oldQ = exam.questions[idx];
@@ -1338,12 +1395,13 @@ function regenerateSingleQuestion(exam, questionNumber) {
     variantSeed: seed
   });
   exam.questions[idx] = newQ;
-  exam.verification = verifyExam({ questions: exam.questions });
+  exam.verification = verifyExam({ questions: exam.questions, subject: exam.meta.subject, activeUnits: exam.meta.scopeCodes.map((code) => ({ code })) });
   return { exam, updatedQuestion: newQ };
 }
 
 // AX-09 & AX-10: 오답 분석, 보완 문항 재출제 및 학부모 학습진단
 function diagnoseAndRemediate(exam, responses) {
+  if (exam.meta.scopeVersion !== 2) throw new Error('이전 시험지는 범위가 검증되지 않았습니다. 새로 출제해 주세요.');
   // responses: { [questionNumber]: { studentAnswer: number|string, earnedScore?: number } }
   let totalEarned = 0;
   const itemResults = [];
@@ -1454,6 +1512,7 @@ function diagnoseAndRemediate(exam, responses) {
     PUBLISHERS: PUBLISHERS,
     getPublisherProfile: getPublisherProfile,
     generateExam: generateExam,
+    supportedTypes: supportedTypes,
     regenerateSingleQuestion: regenerateSingleQuestion,
     diagnoseAndRemediate: diagnoseAndRemediate
   };

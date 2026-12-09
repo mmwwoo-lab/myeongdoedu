@@ -8,12 +8,7 @@ const el = (id) => document.getElementById(id);
 
 // 서버 API 또는 정적 호스팅(window.ExamStudioCore + localStorage) 자동 전환 어댑터
 function isStaticHost() {
-  return Boolean(window.ExamStudioCore) && (
-    window.location.protocol === 'file:' ||
-    window.location.hostname.endsWith('github.io') ||
-    window.location.hostname.endsWith('pages.dev') ||
-    window.location.hostname.endsWith('netlify.app')
-  );
+  return Boolean(window.ExamStudioCore);
 }
 
 function getLocalSavedMap() {
@@ -143,7 +138,7 @@ function updatePreviews() {
 
   const past1 = el('hasPastYear1').checked;
   const past2 = el('hasPastYear2').checked;
-  const scope = el('hasScope').checked || el('customScope').value.trim().length > 0;
+  const scope = el('hasScope').checked;
   const plan = el('hasEvalPlan').checked;
   const pastCnt = (past1 ? 1 : 0) + (past2 ? 1 : 0);
 
@@ -151,9 +146,13 @@ function updatePreviews() {
   if (pastCnt === 2 && scope && plan) gradeText = 'A등급 (2개년 기출 + 시험범위 + 평가계획)';
   else if (pastCnt === 1 && scope && plan) gradeText = 'B등급 (1개년 기출 + 시험범위 + 평가계획)';
   else if (scope && plan) gradeText = 'C등급 (시험범위 + 평가계획 — 기출 미확보 시 빈도 추정 금지)';
-  el('gradePreview').textContent = `예상 자료 등급: ${gradeText} (※ 등급은 적중률이 아님)`;
+  el('gradePreview').textContent = `자료 입력 상태: ${gradeText} (사용자 표시 기준 · 공식 자료 미확인 · 적중률 아님)`;
 
-  renderUnitCheckboxes(subject, grade, semester);
+  const key = `${subject}/${grade}/${semester}`;
+  if (el('unitCheckboxes').dataset.plan !== key) {
+    renderUnitCheckboxes(subject, grade, semester);
+    el('unitCheckboxes').dataset.plan = key;
+  }
 }
 
 function renderUnitCheckboxes(subject, grade, semester) {
@@ -162,12 +161,15 @@ function renderUnitCheckboxes(subject, grade, semester) {
   const box = el('unitCheckboxes');
   box.innerHTML = units
     .map(
-      (u, idx) => `
+      (u, idx) => {
+        const types = window.ExamStudioCore.supportedTypes(subject, u.code);
+        return `
       <label class="checkbox-label">
-        <input type="checkbox" class="unit-check" value="${idx}" checked />
-        <span><strong>${escapeHtml(u.unit)}</strong> <span class="muted">${escapeHtml(u.code)}</span></span>
+        <input type="checkbox" class="unit-check" value="${idx}" ${types.length === 2 ? 'checked' : ''} />
+        <span><strong>${escapeHtml(u.unit)}</strong> <span class="muted">${escapeHtml(u.code)} · ${types.length ? escapeHtml(types.join(' · ')) : '문항 준비 중'}</span></span>
       </label>
-    `
+    `;
+      }
     )
     .join('');
 }
@@ -265,6 +267,8 @@ el('btnGenerate').addEventListener('click', async () => {
     selectedUnitIndices
   };
 
+  const errorNotice = el('generationNotice');
+  errorNotice.textContent = '';
   el('btnGenerate').disabled = true;
   el('btnGenerate').textContent = '출제 및 검수 진행 중...';
   try {
@@ -275,6 +279,19 @@ el('btnGenerate').addEventListener('click', async () => {
     });
     renderAllExamViews();
     switchTab('blueprint');
+  } catch (error) {
+    currentExam = null;
+    el('headerGradeBadge').textContent = '출제 대기';
+    el('headerGradeBadge').className = 'status-pill neutral';
+    el('headerVerifyBadge').textContent = '총점 0점';
+    el('headerVerifyBadge').className = 'status-pill neutral';
+    el('btnSaveExam').disabled = true;
+    el('btnPrintCurrent').disabled = true;
+    ['blueprint', 'paper', 'answer', 'diagnose'].forEach((name) => {
+      el(`${name}Empty`).classList.remove('hidden');
+      el(`${name}Content`).classList.add('hidden');
+    });
+    errorNotice.textContent = error.message || '출제하지 못했습니다.';
   } finally {
     el('btnGenerate').disabled = false;
     el('btnGenerate').textContent = '정기고사 예상문제 일괄 출제 실행';
@@ -410,7 +427,8 @@ function renderExamPaper() {
         <span>문항: 총 ${m.totalCount}문항 (객관식 ${m.mcCount} · 서술형 ${m.essayCount}) / ${m.totalScore}점 (${m.durationMinutes}분)</span>
       </div>
       <div class="exam-meta-line" style="margin-top:4px; color:#475569;">
-        <span>범위(${escapeHtml(m.scopeStatus)}): ${escapeHtml(m.scopeText)}</span>
+        <span>출제 단원(${escapeHtml(m.scopeStatus)}): ${escapeHtml(m.scopeText)}</span>
+        ${m.scopeMemo ? `<span>참고 메모(자동 반영 안 함): ${escapeHtml(m.scopeMemo)}</span>` : ''}
       </div>
     </div>
     <div class="exam-notice">${escapeHtml(currentExam.notice)}</div>
@@ -644,7 +662,12 @@ async function loadSavedList() {
 }
 
 window.loadSavedExam = async (id) => {
+  el('savedNotice').textContent = '';
   const loaded = await apiRequest(`/api/exams/${id}`);
+  if (loaded && loaded.meta?.scopeVersion !== 2) {
+    el('savedNotice').textContent = '이전 시험지는 범위 검증 기준이 달라 여기서 열지 않습니다. 새로 출제해 주세요.';
+    return;
+  }
   if (loaded) {
     currentExam = loaded;
     renderAllExamViews();

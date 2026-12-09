@@ -133,17 +133,18 @@
 
           <div class="unit-section">
             <div class="unit-header">
-              <strong>출제 단원 선택 (NCIC 성취기준)</strong>
-              <span class="muted">미선택 시 전체 단원 출제</span>
+              <strong>출제 단원 선택 (내장 단원표)</strong>
+              <span class="muted">준비된 단원과 문항 유형을 선택해 주세요.</span>
             </div>
             <div id="unitCheckboxes" class="unit-list"></div>
           </div>
 
-          <label class="full-width">사용자 지정 시험범위 메모 (선택)
+          <label class="full-width">참고 메모 (선택, 출제 범위에 자동 반영하지 않음)
             <textarea id="customScope" rows="2" placeholder="예: 1단원 소인수분해 ~ 3단원 일차방정식의 활용 (교과서 p.12~108)"></textarea>
           </label>
 
           <div class="action-bar">
+            <p id="generationNotice" role="alert" style="color:#a01d29;font-weight:600"></p>
             <button id="btnGenerate" class="btn primary large">정기고사 예상문제 일괄 출제 실행</button>
           </div>
         </div>
@@ -277,12 +278,13 @@
           <h2>저장된 시험지 목록</h2>
           <button id="btnRefreshSaved" class="btn secondary">새로고침</button>
         </div>
+        <p id="savedNotice" role="alert"></p>
         <div id="savedList" class="saved-list"></div>
       </div>
     </section>
   </main>
 
-  <script src="./engine-bundle.js?v=20261209-2"></script>
-  <script src="./app.js?v=20261209-2"></script>
+  <script src="./engine-bundle.js?v=scope-preview-1"></script>
+  <script src="./app.js?v=scope-preview-1"></script>
 </body>
 </html>
