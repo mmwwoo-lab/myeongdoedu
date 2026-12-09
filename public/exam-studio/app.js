@@ -8,12 +8,7 @@ const el = (id) => document.getElementById(id);
 
 // 서버 API 또는 정적 호스팅(window.ExamStudioCore + localStorage) 자동 전환 어댑터
 function isStaticHost() {
-  return Boolean(window.ExamStudioCore) && (
-    window.location.protocol === 'file:' ||
-    window.location.hostname.endsWith('github.io') ||
-    window.location.hostname.endsWith('pages.dev') ||
-    window.location.hostname.endsWith('netlify.app')
-  );
+  return Boolean(window.ExamStudioCore);
 }
 
 function getLocalSavedMap() {
@@ -659,4 +654,4 @@ window.deleteSavedExam = async (id) => {
 
 el('btnRefreshSaved').addEventListener('click', loadSavedList);
 
-init();
+init().catch(err => { console.error(err); alert('초기화 오류: ' + err.message); });
