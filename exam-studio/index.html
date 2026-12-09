@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>명도재 교육 AX 중학교 정기고사 출제 스튜디오</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="brand">
+      <div class="brand-badge">AX</div>
+      <div>
+        <h1>명도재 교육 AX 중학교 정기고사 출제 스튜디오</h1>
+        <p class="subtitle">NCIC 교육과정 · 이원목적분류표 · 자동 검수 · 오답 보완 재출제 (v1.0)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="headerGradeBadge" class="status-pill neutral">출제 대기</span>
+      <span id="headerVerifyBadge" class="status-pill neutral">총점 0점</span>
+      <button id="btnSaveExam" class="btn secondary" disabled>시험지 저장</button>
+      <button id="btnPrintCurrent" class="btn primary" disabled>현재 탭 인쇄 / PDF</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar no-print">
+    <button class="tab-btn active" data-tab="setup">① 출제 설정 (AX-01~05)</button>
+    <button class="tab-btn" data-tab="blueprint">② 이원목적분류표 &amp; 검수 (AX-06~08)</button>
+    <button class="tab-btn" data-tab="paper">③ 학생용 시험지</button>
+    <button class="tab-btn" data-tab="answer">④ 정답·해설 &amp; 채점표</button>
+    <button class="tab-btn" data-tab="diagnose">⑤ 오답 진단 &amp; 보완 출제 (AX-09~10)</button>
+    <button class="tab-btn" data-tab="saved">⑥ 저장된 시험</button>
+  </nav>
+
+  <main class="container">
+    <!-- ① 출제 설정 -->
+    <section id="tab-setup" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>기본 시험 정보 (공통 실행 규정)</h2>
+          <div class="form-grid">
+            <label>지역
+              <input type="text" id="region" value="대구" />
+            </label>
+            <label>학교명
+              <input type="text" id="schoolName" value="GN중학교" placeholder="예: GS중학교" />
+            </label>
+            <label>학년도
+              <select id="year">
+                <option value="2025">2025학년도</option>
+                <option value="2026" selected>2026학년도</option>
+                <option value="2027">2027학년도</option>
+              </select>
+            </label>
+            <label>학년
+              <select id="grade">
+                <option value="1">중학교 1학년</option>
+                <option value="2" selected>중학교 2학년</option>
+                <option value="3">중학교 3학년</option>
+              </select>
+            </label>
+            <label>학기
+              <select id="semester">
+                <option value="1" selected>1학기</option>
+                <option value="2">2학기</option>
+              </select>
+            </label>
+            <label>교과 (전문 스킬)
+              <select id="subject">
+                <option value="KR">국어 (KR)</option>
+                <option value="EN">영어 (EN)</option>
+                <option value="MA" selected>수학 (MA)</option>
+                <option value="SO">사회 (SO)</option>
+                <option value="SC">과학 (SC)</option>
+              </select>
+            </label>
+            <label>고사 종류
+              <select id="examType">
+                <option value="중간고사" selected>1차 지필평가 (중간고사)</option>
+                <option value="기말고사">2차 지필평가 (기말고사)</option>
+              </select>
+            </label>
+            <label>시험 시간 (분)
+              <input type="number" id="durationMinutes" value="45" min="20" max="90" />
+            </label>
+            <label>출판사 (교과서)
+              <select id="publisher">
+                <option value="standard">표준형 (출판사 미지정)</option>
+              </select>
+            </label>
+            <label>교과서 세부 표기 (선택)
+              <input type="text" id="textbook" placeholder="예: 비상(김) / 천재(류)" />
+            </label>
+            <label>난이도 목표
+              <select id="goalMode">
+                <option value="standard" selected>기본형 (하 40% · 중 40% · 상 20%)</option>
+                <option value="target60">60점 목표형 (하 60% · 중 30% · 상 10%)</option>
+                <option value="advanced">심화형 (하 20% · 중 40% · 상 40%)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="inline-row">
+            <label>객관식 문항수 (70점 배분)
+              <input type="number" id="mcCount" value="20" min="0" max="40" />
+            </label>
+            <label>서술형 문항수 (30점 배분)
+              <input type="number" id="essayCount" value="5" min="0" max="15" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="isFreeSemester" />
+              자유학기·미편성 과목 (단원 형성평가 대체)
+            </label>
+          </div>
+
+          <div class="info-banner" id="curriculumPreview">
+            적용 교육과정 자동 판별 중...
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>자료 확보 현황 및 시험 범위 (AX-01~05)</h2>
+          <div class="check-group">
+            <label class="checkbox-label"><input type="checkbox" id="hasEvalPlan" /> 학교알리미 교수학습·평가계획 확보 (AX-01)</label>
+            <label class="checkbox-label"><input type="checkbox" id="hasScope" /> 학교 확정 시험범위 공지 확보 (AX-05)</label>
+            <label class="checkbox-label"><input type="checkbox" id="hasPastYear1" /> 직전 1개년 공개 기출 확보 (AX-04)</label>
+            <label class="checkbox-label"><input type="checkbox" id="hasPastYear2" /> 직전 2개년 공개 기출 확보 (AX-04)</label>
+          </div>
+
+          <div class="info-banner accent" id="gradePreview">
+            예상 자료 등급: D등급 (교육과정 기반 표준형)
+          </div>
+
+          <div class="unit-section">
+            <div class="unit-header">
+              <strong>출제 단원 선택 (NCIC 성취기준)</strong>
+              <span class="muted">미선택 시 전체 단원 출제</span>
+            </div>
+            <div id="unitCheckboxes" class="unit-list"></div>
+          </div>
+
+          <label class="full-width">사용자 지정 시험범위 메모 (선택)
+            <textarea id="customScope" rows="2" placeholder="예: 1단원 소인수분해 ~ 3단원 일차방정식의 활용 (교과서 p.12~108)"></textarea>
+          </label>
+
+          <div class="action-bar">
+            <button id="btnGenerate" class="btn primary large">정기고사 예상문제 일괄 출제 실행</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="publisherGuideCard">
+        <div class="card-header-row">
+          <h2>출판사 문제성향 및 단원별 참고 문제</h2>
+          <span id="pubGuideBadge" class="status-pill neutral">표준형</span>
+        </div>
+        <div id="publisherGuideContent">출판사를 선택하면 해당 출판사의 문제성향과 단원별 참고 문제가 표시됩니다.</div>
+      </div>
+
+      <div class="card ref-links">
+        <h3>공공 교육자료 참조 링크 (AX-01~03)</h3>
+        <div class="link-pills">
+          <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener">학교알리미 (평가계획 조회)</a>
+          <a href="https://www.ncic.re.kr/" target="_blank" rel="noopener">NCIC 국가교육과정정보센터</a>
+          <a href="https://dge.ms.kr/gnm/na/ntt/selectNttList.do?bbsId=10014460&mi=10014460" target="_blank" rel="noopener">공개자료 사례: 대구 GN중 평가계획</a>
+          <a href="https://gongsan.dge.ms.kr/gongsanm/na/ntt/selectNttInfo.do?mi=10081629&nttSn=41284964" target="_blank" rel="noopener">공개자료 사례: 대구 GS중 시험 안내</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 이원목적분류표 & 검수 -->
+    <section id="tab-blueprint" class="tab-panel">
+      <div id="blueprintEmpty" class="empty-state">먼저 ① 출제 설정 탭에서 시험지를 출제해 주세요.</div>
+      <div id="blueprintContent" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2>자료 근거표 및 등급 (AX-01~05)</h2>
+            <p id="bpGradeSummary" class="highlight-text"></p>
+            <table class="data-table">
+              <thead>
+                <tr><th>근거 ID</th><th>단계</th><th>자료명</th><th>확보 상태</th></tr>
+              </thead>
+              <tbody id="evidenceTableBody"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h2>품질 검수 결과 (AX-07~08)</h2>
+            <ul id="verificationList" class="verify-list"></ul>
+            <p class="muted small-note" id="subjectRuleNote"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>이원목적분류표 (AX-06)</h2>
+            <span id="bpTotalBadge" class="status-pill ok">총 25문항 · 100점</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>문항</th><th>단원</th><th>성취기준</th><th>행동영역</th><th>유형</th><th>난이도</th><th>배점</th><th>근거 ID</th><th class="no-print">관리</th>
+                </tr>
+              </thead>
+              <tbody id="blueprintTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 학생용 시험지 -->
+    <section id="tab-paper" class="tab-panel">
+      <div id="paperEmpty" class="empty-state">먼저 ① 출제 설정 탭에서 시험지를 출제해 주세요.</div>
+      <div id="paperContent" class="hidden">
+        <div class="paper-controls no-print">
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggleTwoCol" checked />
+            2단 인쇄 레이아웃 사용
+          </label>
+          <button class="btn primary" onclick="window.print()">학생용 시험지 인쇄 / PDF 저장</button>
+        </div>
+        <div id="examPaperSheet" class="exam-sheet two-col"></div>
+      </div>
+    </section>
+
+    <!-- ④ 정답·해설지 & 채점표 -->
+    <section id="tab-answer" class="tab-panel">
+      <div id="answerEmpty" class="empty-state">먼저 ① 출제 설정 탭에서 시험지를 출제해 주세요.</div>
+      <div id="answerContent" class="hidden">
+        <div class="paper-controls no-print">
+          <button class="btn primary" onclick="window.print()">정답·해설 및 채점표 인쇄 / PDF 저장</button>
+        </div>
+        <div id="answerSheet" class="exam-sheet"></div>
+      </div>
+    </section>
+
+    <!-- ⑤ 오답 진단 & 보완 출제 -->
+    <section id="tab-diagnose" class="tab-panel">
+      <div id="diagnoseEmpty" class="empty-state">먼저 ① 출제 설정 탭에서 시험지를 출제해 주세요.</div>
+      <div id="diagnoseContent" class="hidden">
+        <div class="card no-print">
+          <div class="card-header-row">
+            <h2>학생 답안 입력 및 채점 (AX-09)</h2>
+            <div class="btn-group">
+              <button id="btnAutoFillSample" class="btn secondary">샘플 오답 자동 채우기</button>
+              <button id="btnRunDiagnose" class="btn primary">오답 분석 및 보완 문제 출제</button>
+            </div>
+          </div>
+          <div id="responseInputs" class="response-grid"></div>
+        </div>
+
+        <div id="diagnoseResultArea" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h2>학부모 학습진단 리포트 (AX-10)</h2>
+              <div id="parentReportBox"></div>
+            </div>
+            <div class="card">
+              <h2>취약 성취기준 및 오류 유형 분석</h2>
+              <div id="weakAreaBox"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>동일 성취기준 보완 재출제 문항 (AX-09)</h2>
+            <div id="remediationBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ 저장된 시험 -->
+    <section id="tab-saved" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>저장된 시험지 목록</h2>
+          <button id="btnRefreshSaved" class="btn secondary">새로고침</button>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./engine-bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
