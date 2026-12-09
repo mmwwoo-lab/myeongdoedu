@@ -606,3 +606,5 @@ textarea {
     padding: 0;
   }
 }
+
+.unit-plan-row:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}.unit-plan-row input{width:100%;min-width:0}@media(max-width:580px){.unit-plan-row:not([hidden]){grid-template-columns:1fr 1fr}.unit-plan-row strong{grid-column:1 / -1}}

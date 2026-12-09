@@ -1060,53 +1060,129 @@ function supportedTypes(subject, code) {
   return Object.keys(UNIT_TEMPLATES[subject]?.[code] || {});
 }
 
-function pythagorasQuestion(number, type, variantSeed) {
+// The legacy key selects content; it is not a published achievement standard.
+const OFFICIAL_STANDARD = {
+  '2022': {
+    MA: {
+      '[9수01-01]': '9수01-01', '[9수02-01]': '9수02-04',
+      '[9수01-05]': '9수01-06', '[9수02-06]': '9수02-08~10',
+      '[9수02-08]': '9수02-11~13',
+      '[9수02-11]': { unit: '9수02-14~18', 객관식: '9수02-16', 서술형: '9수02-16' },
+      '[9수03-08]': '9수03-09~11', '[9수03-11]': '9수03-12~14',
+      '[9수03-13]': '9수03-15', '[9수04-03]': '9수04-05~06'
+    },
+    SC: {
+      '[9과03-01]': '9과06-02', '[9과09-01]': '9과14-02',
+      '[9과13-01]': '9과08-01', '[9과15-01]': '9과03-03',
+      '[9과16-01]': '9과16-03·04', '[9과18-01]': '9과19-03'
+    }
+  },
+  '2015': {
+    MA: {
+      '[9수01-01]': '9수01-01', '[9수02-01]': '9수02-05',
+      '[9수01-05]': '9수01-06', '[9수02-06]': '9수02-06~08',
+      '[9수02-08]': '9수02-09~11',
+      '[9수02-11]': { unit: '9수03-04~08', 객관식: '9수03-06', 서술형: '9수03-06' },
+      '[9수03-08]': '9수04-10~12', '[9수03-11]': '9수04-13~15',
+      '[9수03-13]': '9수04-16', '[9수04-03]': '9수05-04~05'
+    }
+  }
+};
+
+function displayStandard(subject, unitKey, version, type) {
+  const record = OFFICIAL_STANDARD[String(version).slice(0,4)]?.[subject]?.[unitKey];
+  const code = typeof record === 'object' ? record[type || 'unit'] : record;
+  return code ? `[${code}]` : '공식 코드 미확인';
+}
+
+function pythagorasQuestion(number, type, difficulty, variantSeed) {
   const triples = [[3,4,5], [5,12,13], [8,15,17], [7,24,25], [20,21,29], [12,35,37], [9,40,41], [28,45,53], [11,60,61], [16,63,65]];
   const variant = number - 1 + variantSeed;
-  const scale = 1 + Math.floor(variant / triples.length);
-  const [a, b, c] = triples[variant % triples.length].map((n) => n * scale);
-  const scenario = type === '서술형' ? 3 : variant % 4;
-  let stem, answerValue, equation;
-  if (scenario === 0) {
-    stem = `직각삼각형의 직각을 끼는 두 변의 길이가 각각 ${a}cm, ${b}cm이다. 빗변의 길이는?`;
-    answerValue = c;
-    equation = `${a}² + ${b}² = ${c*c}`;
-  } else if (scenario === 1) {
-    stem = `직각삼각형의 빗변이 ${c}cm이고 직각을 끼는 한 변이 ${a}cm이다. 나머지 변의 길이는?`;
-    answerValue = b;
-    equation = `${c}² − ${a}² = ${b*b}`;
-  } else if (scenario === 2) {
-    stem = `가로 ${a}cm, 세로 ${b}cm인 직사각형에서 서로 마주 보는 두 꼭짓점을 잇는 대각선의 길이는?`;
-    answerValue = c;
-    equation = `${a}² + ${b}² = ${c*c}`;
-  } else {
-    stem = `길이가 ${c}cm인 모형 사다리를 수직인 벽에 기대었더니 사다리의 아랫부분은 벽에서 수평으로 ${a}cm 떨어져 있다. 사다리 윗부분의 높이${type === '서술형' ? '를 구하고, 피타고라스 정리를 이용한 풀이 과정을 서술하시오.' : '는?'}`;
-    answerValue = b;
-    equation = `${c}² − ${a}² = ${b*b}`;
-  }
-  const explanation = `직각삼각형에서 피타고라스 정리를 적용하면 구하는 길이의 제곱은 ${equation}이다. 길이는 양수이므로 ${answerValue}cm이다.`;
-  const wrongAnalysis = '빗변이 어느 변인지 먼저 확인하고, 변의 길이와 길이의 제곱을 구별한다.';
+  const [a,b,c] = triples[variant % triples.length].map(n => n * (1 + Math.floor(variant / triples.length)));
+  const sq = x => x*x;
+  const calc = `${a}² + ${b}² = ${sq(a)+sq(b)} = ${c}²`;
+  const numeric = (stem, domain, target, distractors, explanation, proof, diagram) => {
+    const {choices,answer} = shuffleChoices(`${target} cm`, distractors.map(([n]) => `${n} cm`));
+    const distractorReasons = Object.fromEntries(distractors.map(([n,why]) => [`${n} cm`, why]));
+    return { stem, domain, target, choices, answer, explanation, proof, diagram, distractorReasons,
+      wrongAnalysis: '선택한 오답을 기준으로 어떤 식을 세웠는지 돌아보세요.', rubric: [] };
+  };
+  const result = (stem, domain, correct, distractors, explanation, proof) => ({
+    stem, domain, ...shuffleChoices(correct, distractors.map(([answer]) => answer)),
+    explanation, proof, distractorReasons: Object.fromEntries(distractors),
+    wrongAnalysis: '변의 길이 자체가 아니라 제곱의 관계를 비교해야 합니다.', rubric: []
+  });
   if (type === '객관식') {
-    const choices = shuffleChoices(`${answerValue} cm`, [-2, -1, 1, 2].map((offset) => `${answerValue + offset} cm`));
-    return { stem, passage: null, ...choices, explanation, wrongAnalysis, rubric: [] };
+    if (difficulty === '하' && number % 2) {
+      return numeric(`직각을 끼는 두 변이 ${a}cm, ${b}cm인 직각삼각형의 빗변은 몇 cm인가?`, '기본 계산', c,
+        [[a+b,'두 변의 길이를 그대로 더함'],[sq(c),'제곱근을 구하지 않음'],[b-a,'두 변의 길이를 그대로 뺌'],[a*b,'두 변의 길이를 곱함']],
+        `${calc}이므로 빗변은 ${c}cm이다.`, {kind:'hypot',a,b,c});
+    }
+    if (difficulty === '하') {
+      const correct = '빗변 길이의 제곱은 나머지 두 변 길이의 제곱의 합이다.';
+      return result(`가장 긴 변이 ${c}cm인 직각삼각형에서 항상 성립하는 관계는?`, '개념 이해', correct,
+        [['빗변 길이는 나머지 두 변 길이의 합이다.','길이와 제곱의 관계를 혼동함'],
+         ['빗변 길이의 제곱은 나머지 두 변 길이의 제곱의 곱이다.','덧셈 대신 곱셈으로 이해함'],
+         ['빗변 길이의 제곱은 나머지 두 변 길이의 제곱의 차이다.','빗변을 구할 때 뺄셈을 사용함'],
+         ['세 변의 길이의 제곱은 모두 같다.','직각삼각형과 정삼각형을 혼동함']],
+        '직각을 마주 보는 빗변의 제곱이, 직각을 끼는 두 변의 제곱의 합이다.', {kind:'hypot', a,b,c, correct});
+    }
+    if (difficulty === '중' && number % 2) {
+      return numeric(`그림의 삼각형 ABC는 A에서 직각이다. AB가 ${a}cm, BC가 ${c}cm일 때 AC의 길이는?`, '도형 해석·적용', b,
+        [[c-a,'길이를 그대로 뺌'],[a+c,'두 길이를 그대로 더함'],[sq(b),'제곱근을 구하지 않음'],[sq(a)+sq(c),'빗변을 구하는 식을 잘못 적용함']],
+        `직각을 마주 보는 BC가 빗변이므로 AC² = ${c}² − ${a}² = ${sq(b)}. 따라서 AC는 ${b}cm이다.`,
+        {kind:'leg',a,b,c}, {ab:a,bc:c});
+    }
+    if (difficulty === '중') {
+      const correct = '직각삼각형이다. 짧은 두 변의 제곱의 합이 가장 긴 변의 제곱과 같다.';
+      return result(`세 변이 ${b}cm, ${c}cm, ${a}cm인 삼각형에 대한 옳은 판단은?`, '정리의 역·판별', correct,
+        [['직각삼각형이다. 가장 긴 변이 있기만 하면 된다.','가장 긴 변이 있다는 사실을 판별 근거로 삼음'],
+         ['직각삼각형이 아니다. 짧은 두 변 길이의 합은 가장 긴 변과 다르다.','길이의 합을 비교함'],
+         ['직각삼각형이 아니다. 가장 짧은 변을 빗변으로 계산해야 한다.','빗변을 잘못 판단함'],
+         ['각도가 주어지지 않아 판단할 수 없다.','세 변만으로 판별할 수 있는 정리의 역을 적용하지 못함']],
+        `${calc}이다. 피타고라스 정리의 역에 따라 직각삼각형이다.`, {kind:'hypot',a,b,c,correct});
+    }
+    return numeric(`가로가 ${a}cm이고 대각선이 ${c}cm인 직사각형을 한 바퀴 둘러싸는 테이프 길이는?`, '두 단계 문제 해결', 2*(a+b),
+      [[a+b,'가로·세로를 한 번씩만 더함'],[2*(a+c),'대각선을 세로로 사용함'],[2*(c-a+a),'세로를 대각선에서 가로를 뺀 값으로 잘못 계산함'],[2*(a+sq(b)),'세로의 제곱을 세로 길이로 사용함']],
+      `세로는 √(${c}² − ${a}²) = ${b}cm이므로 둘레는 2 × (${a} + ${b}) = ${2*(a+b)}cm이다.`, {kind:'perimeter',a,b,c});
   }
+
+  const mark = (step,criteria,ratio) => ({step,criteria,ratio});
+  if (difficulty === '하') {
+    return {
+      stem: `직각삼각형 ABC에서 A가 직각이고 AB=${a}cm, AC=${b}cm이다. 빗변의 이름, 구하는 식, 길이를 차례로 쓰시오.`,
+      domain:'기본 계산·설명', choices:[], answer:`BC, ${c} cm`, explanation:`BC가 직각을 마주 보는 변이고 ${calc}이므로 BC=${c}cm이다.`,
+      wrongAnalysis:'빗변 판별과 식을 따로 채점합니다.',
+      rubric:[mark('빗변 찾기','BC를 빗변으로 확인함',.2),mark('식과 계산',`BC² = ${a}² + ${b}²를 세우면 이 단계 절반, 계산까지 맞으면 전부`,.5),mark('결론',`길이 ${c}cm를 씀. 단위만 누락하면 이 단계 절반`,.3)],
+      markingNote:'풀이 없이 정답만 쓰면 확인 가능한 단계만 채점합니다. 같은 근거의 다른 풀이도 인정합니다.', proof:{kind:'hypot',a,b,c}
+    };
+  }
+  if (difficulty === '중') {
+    return {
+      stem:`세 변이 ${b}cm, ${c}cm, ${a}cm인 삼각형이 직각삼각형인지 판별하시오. 가장 긴 변과 두 제곱의 비교를 밝혀 설명하시오.`,
+      domain:'정리의 역·판별', choices:[], answer:'직각삼각형이다.', explanation:`가장 긴 변은 ${c}cm이고 ${calc}이다. 따라서 피타고라스 정리의 역으로 직각삼각형이다.`,
+      wrongAnalysis:'세 변의 길이가 주어지면 가장 긴 변의 제곱을 나머지 두 제곱의 합과 비교합니다.',
+      rubric:[mark('판별 기준',`가장 긴 변 ${c}cm를 찾음`,.2),mark('계산',`${a}² + ${b}²와 ${c}²를 비교하는 식만 맞으면 이 단계 절반, 계산까지 맞으면 전부`,.4),mark('근거와 결론','두 값이 같아 직각이라는 이유와 결론을 설명함. 판단만 쓰면 이 단계의 1/4',.4)],
+      markingNote:'정리의 이름이 없어도 동일한 수학적 근거를 밝히면 인정합니다.',proof:{kind:'hypot',a,b,c}
+    };
+  }
+  const non = c+1;
   return {
-    stem, passage: null, choices: [], answer: `${answerValue} cm`, explanation, wrongAnalysis,
-    rubric: [
-      { step: '직각삼각형 확인', criteria: '사다리가 빗변이고 벽과 바닥이 직각임을 설명함', ratio: 0.25 },
-      { step: '정리 적용', criteria: `높이의 제곱을 ${equation}(으)로 구함`, ratio: 0.5 },
-      { step: '높이 산출', criteria: `양의 제곱근을 취해 ${answerValue}cm를 구함`, ratio: 0.25 }
-    ],
-    keywords: ['피타고라스 정리', `${answerValue}cm`]
+    stem:`세 변이 ${a}cm, ${b}cm, ${c}cm인 삼각형 P와 세 변이 ${a}cm, ${b}cm, ${non}cm인 삼각형 Q가 있다. 민수는 “짧은 두 변이 같으므로 둘 다 직각삼각형이다”라고 말했다. 두 삼각형을 각각 판별하고 민수의 주장이 잘못된 이유를 설명하시오.`,
+    domain:'비교·오류 논박', choices:[], answer:'P는 직각삼각형, Q는 직각삼각형이 아니다.',
+    explanation:`P는 ${calc}이고 피타고라스 정리의 역이 성립한다. Q는 ${a}² + ${b}² = ${sq(c)}이지만 ${non}² = ${sq(non)}이므로 직각삼각형이면 성립해야 할 등식을 만족하지 않는다.`,
+    wrongAnalysis:'두 변만 같아서는 충분하지 않습니다. 삼각형별로 가장 긴 변까지 비교해야 합니다.',
+    rubric:[mark('판별 기준','가장 긴 변의 제곱과 나머지 두 변의 제곱의 합을 비교하겠다고 설명함',.2),mark('P와 Q를 각각 검산','P와 Q 각각 절반. 각 경우 식만 맞고 계산이 틀리면 그 몫의 절반',.4),mark('결론 및 반박','P와 Q의 올바른 판단은 각각 이 단계의 1/4. 두 변만으로는 부족하다는 근거 설명은 나머지 절반',.4)],
+    markingNote:'결론만 쓰면 마지막 단계의 해당 몫만 인정합니다. 넓이 관계 등 동등한 정당화도 인정합니다.',proof:{kind:'contrast',a,b,c,non}
   };
 }
 
-function buildQuestionItem({ number, subject, grade, unitObj, difficulty, type, score, sourceId, variantSeed = 0 }) {
+function buildQuestionItem({ number, subject, grade, unitObj, difficulty, type, score, sourceId, curriculumVersion, variantSeed = 0 }) {
   const template = UNIT_TEMPLATES[subject]?.[unitObj.code]?.[type];
   if (!template) throw new Error(`${unitObj.unit}: ${type} 문항 준비 중입니다.`);
-  const templateDifficulty = template.difficulty || difficulty;
+  const templateDifficulty = template.kind === 'pythagoras' ? difficulty : (template.difficulty || '하');
   const payload = template.kind === 'pythagoras'
-    ? pythagorasQuestion(number, type, variantSeed)
+    ? pythagorasQuestion(number, type, templateDifficulty, variantSeed)
     : template.kind === 'science'
       ? generateScienceQuestion(template.grade, unitObj, templateDifficulty, type, variantSeed)
       : generateMathQuestion(template.grade, unitObj, templateDifficulty, type, variantSeed);
@@ -1114,15 +1190,18 @@ function buildQuestionItem({ number, subject, grade, unitObj, difficulty, type, 
   return {
     number,
     unit: unitObj.unit,
-    code: unitObj.code,
+    code: displayStandard(subject, unitObj.code, curriculumVersion, type),
+    unitKey: unitObj.code,
     standard: unitObj.standard,
     domain: unitObj.domain,
     type,
-    difficulty,
+    difficulty: templateDifficulty,
+    minutes: template.kind === 'pythagoras' ? ({하:1,중:2,상:3}[templateDifficulty] + (type === '서술형' ? 2 : 0)) : (type === '서술형' ? 4 : 2),
     score,
     sourceId,
     templateCode: unitObj.code,
-    ...payload
+    ...payload,
+    rubric: addRubricPoints(payload.rubric, score)
   };
 }
 
@@ -1209,16 +1288,35 @@ function generateExam(input) {
   }
   if (!Number.isInteger(mcCount) || !Number.isInteger(essayCount) || totalCount < 1) throw new Error('출제 문항 수를 확인해 주세요.');
   const activeUnits = indices.map((idx) => allUnits[idx]);
-  const requestedTypes = [mcCount > 0 && '객관식', essayCount > 0 && '서술형'].filter(Boolean);
-  const missing = activeUnits.flatMap((u) => requestedTypes
-    .filter((type) => !supportedTypes(subject, u.code).includes(type))
-    .map((type) => `${u.unit} (${type})`));
-  if (missing.length) {
-    throw new Error(`문항 준비 중: ${missing.join(', ')}. 준비된 단원과 문항 유형만 선택해 주세요. 다른 단원 문제로 대체하지 않습니다.`);
+  const duration = durationMinutes;
+  if (!Number.isInteger(duration) || duration < 1 || duration > 240) throw new Error('시험 시간을 1~240분 사이 정수로 입력해 주세요.');
+  const requestedTypes = [['객관식',mcCount],['서술형',essayCount]];
+  const customPlan = Array.isArray(input.unitPlan);
+  let slots = [];
+  if (customPlan) {
+    const plan = new Map(input.unitPlan.map(r => [Number(r.index), r]));
+    if (plan.size !== indices.length || indices.some(idx => !plan.has(idx))) {
+      throw new Error('출제 설계표는 선택한 단원마다 문항 수를 입력해 주세요.');
+    }
+    for (const [type,count] of requestedTypes) {
+      const counts = indices.map(idx => Number(plan.get(idx)[type === '객관식' ? 'mc' : 'essay']));
+      if (counts.some(n => !Number.isInteger(n) || n < 0 || n > 40) || counts.reduce((a,b)=>a+b,0) !== count) {
+        throw new Error(`설계표의 ${type} 합계가 위에서 설정한 ${count}문항과 일치해야 합니다.`);
+      }
+      counts.forEach((n,i)=>{for(let j=0;j<n;j++) slots.push({type,unit:activeUnits[i]});});
+    }
+  } else {
+    const missing = activeUnits.flatMap(u => requestedTypes
+      .filter(([type,count]) => count > 0 && !supportedTypes(subject,u.code).includes(type))
+      .map(([type]) => `${u.unit} (${type})`));
+    if (missing.length) throw new Error(`문항 준비 중: ${missing.join(', ')}. 다른 단원 문제로 대체하지 않습니다.`);
+    slots = Array.from({length:totalCount},(_,i)=>({type:i<mcCount?'객관식':'서술형',unit:activeUnits[i%activeUnits.length]}));
   }
-  if (totalCount < activeUnits.length) {
-    throw new Error('모든 선택 단원에서 출제하려면 문항 수를 단원 수 이상으로 설정해 주세요.');
-  }
+  const unsupported = slots.filter(({unit,type})=>!supportedTypes(subject,unit.code).includes(type));
+  if (unsupported.length) throw new Error(`문항 준비 중: ${[...new Set(unsupported.map(({unit,type})=>`${unit.unit} (${type})`))].join(', ')}. 다른 단원 문제로 대체하지 않습니다.`);
+  if (activeUnits.some(u => !slots.some(slot=>slot.unit.code===u.code))) throw new Error('선택한 모든 단원에 한 문항 이상 배정해 주세요.');
+  const mcPoints = mcCount && essayCount ? Number(input.mcPoints ?? 70) : (mcCount ? 100 : 0);
+  if (!Number.isInteger(mcPoints) || mcPoints < mcCount || 100-mcPoints < essayCount) throw new Error('유형별 배점은 각 문항에 최소 1점씩 배정되도록 입력해 주세요.');
 
   const scopeStatus = '선택 단원 · 학교 시험 범위 미검증';
   const scopeText = activeUnits.map((u) => u.unit).join(', ');
@@ -1241,7 +1339,7 @@ function generateExam(input) {
       title: `NCIC ${curriculumVersion} 중학교 ${SUBJECT_NAMES[subject]} 성취기준`,
       url: 'https://www.ncic.re.kr/',
       checkedAt: todayStr,
-      status: '내장 단원표(공식 문서 자동 확인 안 함)',
+      status: '교과별 확인된 코드만 표시(학교 범위 미검증)',
       permission: '국가교육과정정보센터 공개 고시'
     },
     {
@@ -1275,14 +1373,14 @@ function generateExam(input) {
 
   // AX-06: 난이도 및 배점 배분
   const difficulties = allocateDifficulties(totalCount, goalMode);
-  const { mcScores, essayScores } = allocateScores(mcCount, essayCount);
+  const { mcScores, essayScores } = allocateScores(mcCount, essayCount, mcPoints, 100-mcPoints);
 
   const questions = [];
   for (let i = 0; i < totalCount; i++) {
     const isEssay = i >= mcCount;
     const type = isEssay ? '서술형' : '객관식';
     const score = isEssay ? essayScores[i - mcCount] : mcScores[i];
-    const unitObj = activeUnits[i % activeUnits.length];
+    const unitObj = slots[i].unit;
     const difficulty = difficulties[i];
     const sourceId = '내장 예제';
 
@@ -1295,6 +1393,7 @@ function generateExam(input) {
       type,
       score,
       sourceId,
+      curriculumVersion,
       variantSeed: 0
     });
     questions.push(q);
@@ -1333,13 +1432,37 @@ function generateExam(input) {
       scopeText,
       scopeMemo: customScope,
       scopeCodes: activeUnits.map((u) => u.code),
-      scopeVersion: 2
+      scopeVersion: 3,
+      customPlan,
+      estimatedMinutes: questions.reduce((n,q)=>n+q.minutes,0),
+      mcPoints, essayPoints: 100-mcPoints
     },
     dataGrade: dataGradeInfo,
     evidenceTable,
     questions,
     verification
   };
+}
+
+function addRubricPoints(rubric, score) {
+  if (!rubric?.length) return [];
+  const raw = rubric.map(r => r.ratio * score * 10);
+  const allocated = raw.map(Math.floor);
+  const order = raw.map((n,i) => i).sort((a,b) => (raw[b]-allocated[b])-(raw[a]-allocated[a]));
+  const remaining = score * 10 - allocated.reduce((a,b)=>a+b,0);
+  for (let i=0;i<remaining;i++) allocated[order[i % order.length]]++;
+  return rubric.map((r,i) => ({...r, points:allocated[i]/10}));
+}
+
+function verifyProof(q) {
+  const f = q.proof;
+  if (!f) return null;
+  const {a,b,c} = f;
+  if (a*a+b*b !== c*c || !(a+b>c && c>b && b>a)) return false;
+  if (f.kind === 'contrast') return f.non < a+b && f.non*f.non !== a*a+b*b;
+  if (q.type !== '객관식') return true;
+  const expected = f.correct || `${f.kind === 'leg' ? Math.sqrt(c*c-a*a) : f.kind === 'perimeter' ? 2*(a+Math.sqrt(c*c-a*a)) : Math.sqrt(a*a+b*b)} cm`;
+  return q.choices.filter(c => c === expected).length === 1 && q.choices[q.answer-1] === expected;
 }
 
 function verifyExam({ questions, activeUnits = [], subject }) {
@@ -1349,37 +1472,40 @@ function verifyExam({ questions, activeUnits = [], subject }) {
     .every((q) => Array.isArray(q.choices) && q.choices.length === 5 && new Set(q.choices).size === 5 && q.answer >= 1 && q.answer <= 5);
   const essayValid = questions
     .filter((q) => q.type === '서술형')
-    .every((q) => Array.isArray(q.rubric) && q.rubric.length > 0);
+    .every((q) => Array.isArray(q.rubric) && q.rubric.length > 0 && Math.abs(q.rubric.reduce((n,r)=>n+r.points,0)-q.score)<1e-7);
   const selectedCodes = new Set(activeUnits.map((u) => u.code));
-  const seenCodes = new Set(questions.map((q) => q.code));
+  const seenCodes = new Set(questions.map((q) => q.unitKey));
   const scopeValid = selectedCodes.size > 0 &&
     [...selectedCodes].every((code) => seenCodes.has(code)) &&
-    questions.every((q) => selectedCodes.has(q.code) && q.templateCode === q.code &&
-      supportedTypes(subject, q.code).includes(q.type));
+    questions.every((q) => selectedCodes.has(q.unitKey) && q.templateCode === q.unitKey &&
+      supportedTypes(subject, q.unitKey).includes(q.type));
 
+  const validatedProofs = questions.map(verifyProof).filter(x => x !== null);
+  const noBadProof = validatedProofs.every(Boolean);
   const checks = [
     { name: '배점 합계 100점 검증', passed: totalScore === 100, detail: `현재 총점: ${totalScore}점` },
     { name: '선택 단원과 문항 유형 대조', passed: scopeValid, detail: '프로그램의 단원별 문항 틀과 대조합니다. 학교 범위나 공식 성취기준 적합성을 인증하지 않습니다.' },
     { name: '객관식 선지 형식 및 정답 번호', passed: mcValid, detail: '선지 5개, 문구 중복 여부 및 정답 번호 형식 확인' },
     { name: '서술형 핵심어·부분점수 채점표', passed: essayValid, detail: '모든 서술형 문항 단계별 부분점수 기준 포함' },
-    { name: '출제자 외 독립 인적 검수', passed: false, detail: '미검수 (출제 프로그램 자동 검산 완료 / 최종 사용 전 교사·검수자 확인 권장)' }
+    { name: '피타고라스 정답·수치 검산', passed: validatedProofs.length > 0 && noBadProof, detail: validatedProofs.length ? `${validatedProofs.length}문항 계산 조건과 정답을 검산했습니다. 서술형의 표현과 판별 근거는 교사 확인이 필요합니다.` : '이 검산이 적용되는 문항이 없습니다.' },
+    { name: '출제자 외 독립 인적 검수', passed: false, detail: '미검수 (최종 사용 전 교사·검수자 확인 필요)' }
   ];
 
   return {
-    passedAllAuto: totalScore === 100 && mcValid && essayValid && scopeValid,
+    passedAllAuto: totalScore === 100 && mcValid && essayValid && scopeValid && noBadProof,
     checks
   };
 }
 
 function regenerateSingleQuestion(exam, questionNumber) {
-  if (exam.meta.scopeVersion !== 2) throw new Error('이전 시험지는 범위가 검증되지 않았습니다. 새로 출제해 주세요.');
+  if (exam.meta.scopeVersion !== 3) throw new Error('이전 시험지는 범위가 검증되지 않았습니다. 새로 출제해 주세요.');
   const idx = exam.questions.findIndex((q) => q.number === Number(questionNumber));
   if (idx === -1) return null;
   const oldQ = exam.questions[idx];
   const seed = Math.floor(Math.random() * 100) + 1;
   const unitObj = {
     unit: oldQ.unit,
-    code: oldQ.code,
+    code: oldQ.unitKey,
     standard: oldQ.standard,
     domain: oldQ.domain
   };
@@ -1392,6 +1518,7 @@ function regenerateSingleQuestion(exam, questionNumber) {
     type: oldQ.type,
     score: oldQ.score,
     sourceId: oldQ.sourceId,
+    curriculumVersion: exam.meta.curriculumVersion,
     variantSeed: seed
   });
   exam.questions[idx] = newQ;
@@ -1401,7 +1528,7 @@ function regenerateSingleQuestion(exam, questionNumber) {
 
 // AX-09 & AX-10: 오답 분석, 보완 문항 재출제 및 학부모 학습진단
 function diagnoseAndRemediate(exam, responses) {
-  if (exam.meta.scopeVersion !== 2) throw new Error('이전 시험지는 범위가 검증되지 않았습니다. 새로 출제해 주세요.');
+  if (exam.meta.scopeVersion !== 3) throw new Error('이전 시험지는 범위가 검증되지 않았습니다. 새로 출제해 주세요.');
   // responses: { [questionNumber]: { studentAnswer: number|string, earnedScore?: number } }
   let totalEarned = 0;
   const itemResults = [];
@@ -1418,7 +1545,9 @@ function diagnoseAndRemediate(exam, responses) {
       isCorrect = chosen === q.answer;
       earned = isCorrect ? q.score : 0;
       if (!isCorrect) {
-        if (q.domain.includes('계산')) errorType = '계산·부호 오류';
+        if (!chosen) errorType = '미응답';
+        else if (q.distractorReasons?.[q.choices[chosen-1]]) errorType = '가능한 오답 원인: ' + q.distractorReasons[q.choices[chosen-1]];
+        else if (q.domain.includes('계산')) errorType = '계산·부호 오류';
         else if (q.domain.includes('자료') || q.domain.includes('실험')) errorType = '자료해석 오류';
         else errorType = '개념·선지 오독';
       }
@@ -1447,7 +1576,7 @@ function diagnoseAndRemediate(exam, responses) {
     if (!isCorrect) {
       const key = `${q.code}|${q.unit}`;
       if (!weakMap.has(key)) {
-        weakMap.set(key, { code: q.code, unit: q.unit, standard: q.standard, domain: q.domain, count: 0, errorTypes: new Set(), sampleQ: q });
+        weakMap.set(key, { code: q.code, unit: q.unit, standard: q.standard, domain: q.domain, unitKey: q.unitKey, count: 0, errorTypes: new Set(), sampleQ: q });
       }
       const entry = weakMap.get(key);
       entry.count += 1;
@@ -1464,11 +1593,12 @@ function diagnoseAndRemediate(exam, responses) {
       number: remIdx,
       subject: exam.meta.subject,
       grade: exam.meta.grade,
-      unitObj: { unit: entry.unit, code: entry.code, standard: entry.standard, domain: entry.domain },
+      unitObj: { unit: entry.unit, code: entry.unitKey, standard: entry.standard, domain: entry.domain },
       difficulty: entry.sampleQ.difficulty,
       type: entry.sampleQ.type,
       score: entry.sampleQ.score,
       sourceId: 'AX-09 보완출제',
+      curriculumVersion: exam.meta.curriculumVersion,
       variantSeed: remIdx + 10
     });
     remediationQuestions.push(remQ);
@@ -1513,6 +1643,7 @@ function diagnoseAndRemediate(exam, responses) {
     getPublisherProfile: getPublisherProfile,
     generateExam: generateExam,
     supportedTypes: supportedTypes,
+    displayStandard: displayStandard,
     regenerateSingleQuestion: regenerateSingleQuestion,
     diagnoseAndRemediate: diagnoseAndRemediate
   };

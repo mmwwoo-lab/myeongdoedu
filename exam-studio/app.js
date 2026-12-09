@@ -142,20 +142,20 @@ function updatePreviews() {
   const plan = el('hasEvalPlan').checked;
   const pastCnt = (past1 ? 1 : 0) + (past2 ? 1 : 0);
 
-  let gradeText = 'D등급 (교육과정 기반 표준형 — 미확정 범위 가정 표시)';
+  let gradeText = 'D등급 (교육과정 기반 표준형 — 학교 범위 미검증)';
   if (pastCnt === 2 && scope && plan) gradeText = 'A등급 (2개년 기출 + 시험범위 + 평가계획)';
   else if (pastCnt === 1 && scope && plan) gradeText = 'B등급 (1개년 기출 + 시험범위 + 평가계획)';
   else if (scope && plan) gradeText = 'C등급 (시험범위 + 평가계획 — 기출 미확보 시 빈도 추정 금지)';
   el('gradePreview').textContent = `자료 입력 상태: ${gradeText} (사용자 표시 기준 · 공식 자료 미확인 · 적중률 아님)`;
 
-  const key = `${subject}/${grade}/${semester}`;
+  const key = `${subject}/${grade}/${semester}/${ver}`;
   if (el('unitCheckboxes').dataset.plan !== key) {
-    renderUnitCheckboxes(subject, grade, semester);
+    renderUnitCheckboxes(subject, grade, semester, ver);
     el('unitCheckboxes').dataset.plan = key;
   }
 }
 
-function renderUnitCheckboxes(subject, grade, semester) {
+function renderUnitCheckboxes(subject, grade, semester, version) {
   if (!curriculumData) return;
   const units = curriculumData.units?.[subject]?.[grade]?.[semester] || [];
   const box = el('unitCheckboxes');
@@ -166,13 +166,33 @@ function renderUnitCheckboxes(subject, grade, semester) {
         return `
       <label class="checkbox-label">
         <input type="checkbox" class="unit-check" value="${idx}" ${types.length === 2 ? 'checked' : ''} />
-        <span><strong>${escapeHtml(u.unit)}</strong> <span class="muted">${escapeHtml(u.code)} · ${types.length ? escapeHtml(types.join(' · ')) : '문항 준비 중'}</span></span>
+        <span><strong>${escapeHtml(u.unit)}</strong> <span class="muted">${escapeHtml(window.ExamStudioCore.displayStandard(subject, u.code, version))} · ${types.length ? escapeHtml(types.join(' · ')) : '문항 준비 중'}</span></span>
       </label>
     `;
       }
     )
     .join('');
+  el('unitPlanRows').innerHTML = units.map((u,index) => {
+    const types = window.ExamStudioCore.supportedTypes(subject,u.code);
+    return `<div class="unit-plan-row" data-index="${index}" hidden>
+      <strong>${escapeHtml(u.unit)}</strong>
+      <label>객관식 <input aria-label="${escapeHtml(u.unit)} 객관식 배정" class="plan-mc" type="number" min="0" max="40" value="0" ${types.includes('객관식')?'':'disabled'}></label>
+      <label>서술형 <input aria-label="${escapeHtml(u.unit)} 서술형 배정" class="plan-essay" type="number" min="0" max="15" value="0" ${types.includes('서술형')?'':'disabled'}></label>
+    </div>`;
+  }).join('');
+  syncUnitPlan();
+
 }
+
+function syncUnitPlan() {
+  const selected = new Set([...document.querySelectorAll('.unit-check:checked')].map(x=>x.value));
+  document.querySelectorAll('.unit-plan-row').forEach(row=>{row.hidden=!selected.has(row.dataset.index);});
+  el('unitPlanDetails').hidden = !el('useUnitPlan').checked;
+  el('mcPoints').disabled = Number(el('mcCount').value) === 0 || Number(el('essayCount').value) === 0;
+}
+el('unitCheckboxes').addEventListener('change',syncUnitPlan);
+el('useUnitPlan').addEventListener('change',syncUnitPlan);
+['mcCount','essayCount'].forEach(id=>el(id).addEventListener('input',syncUnitPlan));
 
 ['year', 'grade', 'semester', 'subject', 'hasPastYear1', 'hasPastYear2', 'hasScope', 'hasEvalPlan', 'customScope'].forEach((id) => {
   el(id).addEventListener('change', updatePreviews);
@@ -264,7 +284,11 @@ el('btnGenerate').addEventListener('click', async () => {
     hasPastYear1: el('hasPastYear1').checked,
     hasPastYear2: el('hasPastYear2').checked,
     scope: el('customScope').value,
-    selectedUnitIndices
+    selectedUnitIndices,
+    mcPoints: el('mcPoints').value === '' ? 70 : Number(el('mcPoints').value),
+    unitPlan: el('useUnitPlan').checked ? [...document.querySelectorAll('.unit-plan-row:not([hidden])')].map(row=>({
+      index:Number(row.dataset.index),mc:Number(row.querySelector('.plan-mc').value),essay:Number(row.querySelector('.plan-essay').value)
+    })) : null
   };
 
   const errorNotice = el('generationNotice');
@@ -356,6 +380,9 @@ function renderBlueprintAndVerify() {
   el('subjectRuleNote').textContent = `[교과 특화 규칙 (${currentExam.meta.skillCode})] ${currentExam.meta.subjectRule}${pubInfo}`;
   el('bpTotalBadge').textContent = `총 ${currentExam.meta.totalCount}문항 · ${currentExam.meta.totalScore}점 (${currentExam.meta.durationMinutes}분)`;
 
+  const m = currentExam.meta;
+  const difficultySummary = ['하','중','상'].map(level=>level+' '+currentExam.questions.filter(q=>q.difficulty===level).length).join(' / ');
+  el('bpPlanSummary').textContent = `${m.customPlan ? '교사 설계표' : '자동 배정'} · 객관식 ${m.mcPoints}점 / 서술형 ${m.essayPoints}점 · 예상 풀이 ${m.estimatedMinutes}분 (설계 참고값) · 실제 배정 난이도 ${difficultySummary}${m.estimatedMinutes > m.durationMinutes ? ' · 설정한 시험 시간보다 깁니다.' : ''}`;
   el('blueprintTableBody').innerHTML = currentExam.questions
     .map(
       (q) => `
@@ -367,6 +394,7 @@ function renderBlueprintAndVerify() {
         <td>${escapeHtml(q.type)}</td>
         <td>${escapeHtml(q.difficulty)}</td>
         <td>${q.score}점</td>
+        <td>약 ${q.minutes}분</td>
         <td>${escapeHtml(q.sourceId)}</td>
         <td class="no-print">
           <button class="btn secondary small" onclick="regenerateQuestion(${q.number})">문항 교체</button>
@@ -389,6 +417,16 @@ window.regenerateQuestion = async (questionNumber) => {
   }
 };
 
+function questionDiagram(q) {
+  if (!Number.isFinite(q.diagram?.ab) || !Number.isFinite(q.diagram?.bc)) return '';
+  const {ab,bc}=q.diagram;
+  return `<svg viewBox="0 0 254 137" width="235" height="126" style="max-width:100%;height:auto" role="img" aria-label="A가 직각인 삼각형 ABC. AB ${ab}cm, BC ${bc}cm, AC는 미지수">
+    <path d="M37 20 V109 H191 Z M37 96 h13 v13" fill="none" stroke="#172331" stroke-width="2"/>
+    <g fill="#172331" font-size="14"><text x="16" y="115">A</text><text x="25" y="16">B</text><text x="197" y="116">C</text>
+    <text x="1" y="62">${ab} cm</text><text x="122" y="53">${bc} cm</text><text x="100" y="130">AC = ?</text></g>
+  </svg>`;
+}
+
 function renderExamPaper() {
   const m = currentExam.meta;
   const twoCol = el('toggleTwoCol').checked;
@@ -408,6 +446,7 @@ function renderExamPaper() {
         <div class="q-block">
           <div class="q-stem">${q.number}. ${escapeHtml(q.stem)} <span class="q-score">[${q.score}점 · ${escapeHtml(q.difficulty)}]</span></div>
           ${passageHtml}
+          ${questionDiagram(q)}
           ${bodyHtml}
         </div>
       `;
@@ -468,7 +507,7 @@ function renderAnswerSheet() {
                     (r) => `<tr>
                       <td>${escapeHtml(r.step)}</td>
                       <td>${escapeHtml(r.criteria)}</td>
-                      <td>${Math.round(q.score * r.ratio * 10) / 10}점 (${Math.round(r.ratio * 100)}%)</td>
+                      <td>${r.points}점 (${Math.round(r.ratio * 100)}%)</td>
                     </tr>`
                   )
                   .join('')}
@@ -481,7 +520,9 @@ function renderAnswerSheet() {
           <div style="margin:4px 0; color:#1d4ed8;"><strong>정답:</strong> ${escapeHtml(ansText)}</div>
           <div style="font-size:12.5px; white-space:pre-line;"><strong>해설:</strong> ${escapeHtml(q.explanation)}</div>
           <div style="font-size:12px; color:#b45309; margin-top:4px;"><strong>오답 원인 분석:</strong> ${escapeHtml(q.wrongAnalysis)}</div>
+          ${q.distractorReasons ? `<ul>${q.choices.filter(c=>q.distractorReasons[c]).map(c=>`<li>${escapeHtml(c)}: ${escapeHtml(q.distractorReasons[c])}</li>`).join('')}</ul>` : ''}
           ${rubricHtml}
+          ${q.markingNote ? `<p><strong>채점 유의:</strong> ${escapeHtml(q.markingNote)}</p>` : ''}
         </div>
       `;
     })
@@ -664,7 +705,7 @@ async function loadSavedList() {
 window.loadSavedExam = async (id) => {
   el('savedNotice').textContent = '';
   const loaded = await apiRequest(`/api/exams/${id}`);
-  if (loaded && loaded.meta?.scopeVersion !== 2) {
+  if (loaded && loaded.meta?.scopeVersion !== 3) {
     el('savedNotice').textContent = '이전 시험지는 범위 검증 기준이 달라 여기서 열지 않습니다. 새로 출제해 주세요.';
     return;
   }
