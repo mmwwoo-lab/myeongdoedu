@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 주머니 속에 작은 별 하나 | 명도재 이명우 창작동시집</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --desk-bg: #efe8da;
+      --cover-board: #4c6b8a;
+      --cover-spine: #39536e;
+      --cover-gold: #f5d57a;
+      --paper: #fffdf6;
+      --ink: #2b2926;
+      --ink-soft: #665f55;
+      --poem-font: 'Gaegu', 'NanumSquareRound', '맑은 고딕', sans-serif;
+      --title-font: 'Jua', 'Gaegu', '맑은 고딕', sans-serif;
+      --poem-size: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, #f9f5ec 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, #e4dac6 0%, transparent 50%),
+        var(--desk-bg);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', '맑은 고딕', sans-serif;
+      padding-bottom: 16px;
+      overflow-x: hidden;
+    }
+
+    /* 상단 컴팩트 내비게이션 바 */
+    .topbar {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--title-font);
+      font-size: 16px;
+      color: #3a4f66;
+    }
+
+    .brand-badge {
+      background: #fffdf7;
+      border: 1.5px solid #d8ccb4;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      color: #6b5e4d;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    /* 예쁜 곤충 버튼 스타일 */
+    .btn {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 16px 22px 16px 22px;
+      border: 2px solid #d5c7ad;
+      background: #fffdf8;
+      color: #3a342c;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 0 3px 0 #d5c7ad;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1.5px) scale(1.03);
+      box-shadow: 0 3px 0 #c5b496;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #c5b496;
+    }
+
+    .btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* 곤충별 파스텔 테마 */
+    .bug-lady { background: #ffe8ee; border-color: #f4a3b5; color: #7a2338; box-shadow: 0 2px 0 #f4a3b5; }
+    .bug-lady:hover:not(:disabled) { background: #ffd9e3; }
+
+    .bug-butter { background: #eee8ff; border-color: #bca8f0; color: #432b7a; box-shadow: 0 2px 0 #bca8f0; }
+    .bug-butter:hover:not(:disabled) { background: #e3d9ff; }
+
+    .bug-bee { background: #fff4cc; border-color: #e6c24c; color: #634806; box-shadow: 0 2px 0 #e6c24c; }
+    .bug-bee:hover:not(:disabled) { background: #ffecaa; }
+
+    .bug-beetle { background: #dff5ec; border-color: #82cca8; color: #1b543a; box-shadow: 0 2px 0 #82cca8; }
+    .bug-beetle:hover:not(:disabled) { background: #ceeee0; }
+
+    .bug-snail { background: #e6f4ff; border-color: #9ac9ee; color: #1f4f75; box-shadow: 0 2px 0 #9ac9ee; }
+    .bug-snail:hover:not(:disabled) { background: #d6ecff; }
+
+    .bug-pillar { background: #eaf7dc; border-color: #9cd16b; color: #2f5712; box-shadow: 0 2px 0 #9cd16b; }
+    .bug-pillar:hover:not(:disabled) { background: #dcf2c4; }
+
+    .btn-active {
+      background: #c7f0d8 !important;
+      border-color: #3b9c69 !important;
+      color: #144d2f !important;
+      box-shadow: 0 2px 0 #3b9c69 !important;
+    }
+
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 4px 14px 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================
+       1. 화면에 쏙 들어오는 두꺼운 양장 표지
+       ========================================= */
+    .cover-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 10px;
+    }
+
+    .hardcover-book {
+      position: relative;
+      width: min(350px, 78vw);
+      display: flex;
+      border-radius: 10px 20px 20px 10px;
+      background: var(--cover-board);
+      padding: 7px 10px 12px 0;
+      box-shadow:
+        4px 4px 0 #f6efe0,
+        6px 6px 0 #dfd4be,
+        9px 9px 0 #f9f3e6,
+        11px 11px 0 #d6c9b0,
+        14px 14px 0 #f4ecdc,
+        16px 16px 0 #c9ba9e,
+        20px 22px 36px rgba(45, 36, 22, 0.25);
+      border: 2.5px solid #354c63;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .hardcover-book:hover {
+      transform: translateY(-3px) rotate(-0.3deg);
+    }
+
+    .book-spine {
+      width: 34px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #2d4358 0%, #466584 42%, #334a62 85%, #24374a 100%);
+      border-radius: 8px 0 0 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 3px;
+      border-right: 1.5px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .spine-band {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(180deg, #f7df94, #c49c3b);
+      border-radius: 2px;
+    }
+
+    .spine-title {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: var(--title-font);
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--cover-gold);
+    }
+
+    .book-front {
+      position: relative;
+      flex: 1;
+      border-radius: 6px 16px 16px 6px;
+      overflow: hidden;
+      background: #fff9ec;
+      border: 2.5px solid #e6d5b3;
+    }
+
+    .cover-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 56vh;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 14px 12px;
+      pointer-events: none;
+    }
+
+    .cover-title-box {
+      background: rgba(255, 252, 242, 0.9);
+      backdrop-filter: blur(4px);
+      border: 2px solid #f2cf6d;
+      border-radius: 18px;
+      padding: 9px 12px 10px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(32, 44, 66, 0.18);
+    }
+
+    .cover-kicker {
+      margin: 0 0 2px;
+      font-family: var(--title-font);
+      font-size: 11px;
+      color: #c26a3d;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-family: var(--title-font);
+      font-size: clamp(20px, 3.2vw, 27px);
+      line-height: 1.2;
+      color: #273c57;
+    }
+
+    .cover-author-pill {
+      align-self: center;
+      background: rgba(255, 250, 236, 0.92);
+      border: 1.5px solid #e4c67a;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: var(--title-font);
+      font-size: 13px;
+      color: #4a3b2c;
+    }
+
+    .ribbon-bookmark {
+      position: absolute;
+      bottom: -16px;
+      right: 28px;
+      width: 18px;
+      height: 36px;
+      background: linear-gradient(180deg, #d9534f, #b53430);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      z-index: 5;
+    }
+
+    .cover-cta {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* =========================================
+       2. 화면에 쏙 들어오는 3D 책장 넘김 펼친 책
+       ========================================= */
+    .open-book-shell {
+      background: var(--cover-board);
+      padding: 8px 10px 12px;
+      border-radius: 18px;
+      border: 2.5px solid #354c63;
+      box-shadow:
+        -4px 4px 0 #efe7d6,
+        4px 4px 0 #efe7d6,
+        0 7px 0 #dfd4be,
+        0 12px 0 #cfc2a8,
+        0 18px 34px rgba(42, 33, 21, 0.22);
+      perspective: 1800px;
+      position: relative;
+    }
+
+    .open-book {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      border: 1.5px solid #dfd3ba;
+      height: min(510px, calc(100vh - 182px));
+      min-height: 390px;
+      transform-style: preserve-3d;
+    }
+
+    .open-book::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(110,90,65,0.12) 48%, rgba(80,65,45,0.2) 50%, rgba(110,90,65,0.1) 52%, rgba(0,0,0,0) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .flip-sheet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(90deg, #faf3e3 0%, #fffdf6 35%, #f5ebd4 100%);
+      z-index: 10;
+      pointer-events: none;
+      backface-visibility: hidden;
+      box-shadow: 0 8px 24px rgba(45, 34, 20, 0.25);
+      display: none;
+    }
+
+    .flip-sheet.flip-next {
+      display: block;
+      right: 0;
+      transform-origin: left center;
+      border-radius: 0 12px 12px 0;
+      animation: pageFlipNext 0.52s cubic-bezier(0.42, 0.08, 0.22, 1) forwards;
+    }
+
+    .flip-sheet.flip-prev {
+      display: block;
+      left: 0;
+      transform-origin: right center;
+      border-radius: 12px 0 0 12px;
+      animation: pageFlipPrev 0.52s cubic-bezier(0.42, 0.08, 0.22, 1) forwards;
+    }
+
+    @keyframes pageFlipNext {
+      0%   { transform: rotateY(0deg); opacity: 0.96; }
+      50%  { transform: rotateY(-95deg); opacity: 1; box-shadow: -16px 0 32px rgba(0,0,0,0.2); }
+      100% { transform: rotateY(-180deg); opacity: 0; }
+    }
+
+    @keyframes pageFlipPrev {
+      0%   { transform: rotateY(0deg); opacity: 0.96; }
+      50%  { transform: rotateY(95deg); opacity: 1; box-shadow: 16px 0 32px rgba(0,0,0,0.2); }
+      100% { transform: rotateY(180deg); opacity: 0; }
+    }
+
+    .corner-hit {
+      position: absolute;
+      bottom: 0;
+      width: 56px;
+      height: 52px;
+      z-index: 6;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8c7b65;
+      opacity: 0.6;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .corner-hit:hover { opacity: 1; transform: scale(1.06); }
+    .corner-prev {
+      left: 0;
+      justify-content: flex-start;
+      background: linear-gradient(45deg, rgba(226, 212, 184, 0.45) 0%, transparent 58%);
+    }
+    .corner-next {
+      right: 0;
+      justify-content: flex-end;
+      background: linear-gradient(315deg, rgba(226, 212, 184, 0.45) 0%, transparent 58%);
+    }
+
+    .page-left,
+    .page-right {
+      padding: clamp(10px, 1.8vw, 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 249, 230, 0.7), transparent 60%),
+        var(--paper);
+    }
+
+    .page-left {
+      border-right: 1px solid #ece2cd;
+      align-items: center;
+    }
+
+    .page-right {
+      justify-content: flex-start;
+    }
+
+    .illust-frame {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fffdf8;
+      border: 3px solid #eee3cc;
+      box-shadow: 0 8px 18px rgba(90, 72, 48, 0.13);
+    }
+
+    .illust-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(390px, 54vh);
+      object-fit: contain;
+    }
+
+    .illust-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(360px, 50vh);
+    }
+
+    .illust-caption {
+      margin-top: 8px;
+      font-family: var(--title-font);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .poem-header { margin-bottom: 8px; }
+
+    .part-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--part-bg, #e8edff);
+      color: var(--part-ink, #3f58a8);
+      margin-bottom: 6px;
+    }
+
+    .poem-title {
+      margin: 0 0 3px;
+      font-family: var(--title-font);
+      font-size: clamp(20px, 2.4vw, 28px);
+      line-height: 1.2;
+      color: #243447;
+    }
+
+    .poem-author {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .poem-body-card {
+      margin: 6px 0 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 251, 240, 0.92);
+      border: 1.5px dashed #e3d6bc;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .poem-body-card.speaking {
+      border-color: #52b788;
+      box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.16);
+    }
+
+    .poem-text {
+      font-family: var(--poem-font);
+      font-size: var(--poem-size);
+      line-height: 1.48;
+      color: #1f1d1a;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .poem-text.two-col {
+      column-count: 2;
+      column-gap: 18px;
+    }
+
+    .stanza {
+      margin: 0 0 8px;
+      break-inside: avoid;
+      white-space: pre-wrap;
+    }
+
+    .stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    .poem-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding-top: 6px;
+      border-top: 1px solid #eee4cf;
+    }
+
+    /* 컴팩트 리더 툴바 */
+    .reader-toolbar {
+      margin-bottom: 8px;
+      background: #fffdf7;
+      border: 1.5px solid #ddd0b8;
+      border-radius: 14px;
+      padding: 7px 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    select {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 16px 20px 16px 20px;
+      border: 2px solid #d5c7ad;
+      background: #fff;
+      color: #3a342c;
+      cursor: pointer;
+    }
+
+    .page-nav {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .page-nav .btn {
+      padding: 10px 22px;
+      font-size: 15.5px;
+    }
+
+    /* 첫머리 페이지 */
+    .preface-left-art {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .preface-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border: 2.5px solid #c94c4c;
+      border-radius: 10px;
+      color: #c94c4c;
+      font-family: 'Gowun Batang', serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.15;
+      margin-top: 8px;
+      transform: rotate(-4deg);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .preface-text {
+      font-family: var(--poem-font);
+      font-size: clamp(15px, 1.5vw, 17.5px);
+      line-height: 1.58;
+      color: #2c2721;
+      font-weight: 700;
+      white-space: pre-line;
+      margin: 6px 0 8px;
+    }
+
+    .preface-sign {
+      text-align: right;
+      font-family: var(--title-font);
+      font-size: 14px;
+      color: #4f463b;
+      margin: 0 0 4px;
+    }
+
+    /* 전체 목차 */
+    .toc-panel {
+      background: var(--paper);
+      border-radius: 18px;
+      border: 2.5px solid #d7cab0;
+      padding: clamp(14px, 2.5vw, 24px);
+      box-shadow: 0 10px 24px rgba(60, 48, 32, 0.12);
+    }
+
+    .toc-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toc-head h2 {
+      margin: 0;
+      font-family: var(--title-font);
+      font-size: 22px;
+      color: #273c57;
+    }
+
+    .toc-search {
+      width: min(260px, 100%);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #d5c7ad;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .toc-part-card {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .toc-part-title {
+      margin: 0 0 8px;
+      font-family: var(--title-font);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 6px;
+    }
+
+    .toc-item {
+      text-align: left;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.88);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2d2924;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .toc-item:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .notice {
+      text-align: center;
+      font-size: 12.5px;
+      color: #2d6a4f;
+      font-weight: 700;
+      margin: 6px 0 0;
+      min-height: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .open-book {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .open-book::after { display: none; }
+      .flip-sheet { width: 100%; }
+      .page-left {
+        border-right: none;
+        border-bottom: 2px dashed #e5dac3;
+      }
+      .poem-text { font-size: calc(var(--poem-size) - 2px); }
+      .book-spine { width: 28px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .reader-toolbar, .page-nav, .cover-cta, .corner-hit { display: none !important; }
+      .open-book-shell { box-shadow: none; border: 1px solid #ccc; padding: 0; }
+      .open-book { height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>⭐ 내 주머니 속에 작은 별 하나</span>
+      <span class="brand-badge">明道齋 · 제10시집</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn bug-lady" onclick="goCover()">🐞 표지</button>
+      <button class="btn bug-butter" onclick="goPreface()">🦋 첫머리</button>
+      <button class="btn bug-bee" onclick="goToc()">🐝 목차(100)</button>
+      <button class="btn bug-beetle" id="btn-bgm" onclick="toggleBgm()">🪲 별빛오르골</button>
+      <button class="btn bug-snail" id="btn-sfx" onclick="toggleSfx()">🐌 책넘김소리</button>
+      <button class="btn bug-pillar" onclick="window.print()">🐛 인쇄</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 표지 화면 -->
+    <section id="view-cover" class="cover-stage">
+      <div class="hardcover-book" onclick="goPreface()" title="클릭하여 동시집 펼치기">
+        <div class="book-spine" aria-hidden="true">
+          <div class="spine-band"></div>
+          <div class="spine-title">내 주머니 속에 작은 별 하나</div>
+          <div class="spine-band"></div>
+        </div>
+        <div class="book-front">
+          <img src="images/cover.jpg" alt="내 주머니 속에 작은 별 하나 동시집 표지 삽화" class="cover-img">
+          <div class="cover-overlay">
+            <div class="cover-title-box">
+              <p class="cover-kicker">명도재 이명우 창작동시 100선 · 그림동화시집</p>
+              <h1 class="cover-title">내 주머니 속에<br>작은 별 하나</h1>
+            </div>
+            <div class="cover-author-pill">명도재 이명우 지음</div>
+          </div>
+          <div class="ribbon-bookmark" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="cover-cta">
+        <button class="btn bug-butter" onclick="goPreface()">🦋 다음 장 (시집을 열며) →</button>
+        <button class="btn bug-bee" onclick="goPoem(0, 'next')">🐝 1번 시 읽기</button>
+        <button class="btn bug-lady" onclick="goToc()">🐞 전체 목차</button>
+        <button class="btn bug-beetle" onclick="goPoem(Math.floor(Math.random()*100), 'next')">🪲 오늘의 동시</button>
+      </div>
+    </section>
+
+    <!-- 2. 명도재 동시 첫머리 (400자) 화면 -->
+    <section id="view-preface" class="hidden">
+      <div class="open-book-shell">
+        <div class="open-book">
+          <div class="flip-sheet" id="preface-flip-sheet"></div>
+          <div class="corner-hit corner-prev" onclick="goCover()" title="표지로 돌아가기">◀ 표지</div>
+          <div class="corner-hit corner-next" onclick="goPoem(0, 'next')" title="1번 시로 넘기기">다음 ▶</div>
+          <div class="page-left">
+            <div class="preface-left-art">
+              <div class="illust-frame" style="max-width: 240px;">
+                <img src="images/cover.jpg" alt="작은 별 삽화" class="illust-img" style="max-height: 230px;">
+              </div>
+              <p class="illust-caption">어린이 마음속에 심는 작은 별 하나</p>
+              <div class="preface-seal">明道<br>齋印</div>
+            </div>
+          </div>
+          <div class="page-right" style="justify-content: center;">
+            <span class="part-pill" style="--part-bg:#fff3d6;--part-ink:#9a6312;align-self:flex-start;">시집을 열며 · 명도재 첫머리</span>
+            <h2 class="poem-title" style="font-size: clamp(19px, 2vw, 23px);">어린이 여러분에게</h2>
+            <p class="preface-text" id="preface-body"></p>
+            <p class="preface-sign">2026년, 명도재 이명우 드림</p>
+            <div class="toolbar-group" style="margin-top: 8px;">
+              <button class="btn bug-bee" onclick="speakText('어린이 여러분에게. ' + BOOK_META.preface, false)">🐝 듣기</button>
+              <button class="btn bug-snail" onclick="stopSpeech()">🐌 정지</button>
+              <button class="btn bug-lady" onclick="goToc()">🐞 목차</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-nav">
+        <button class="btn bug-pillar" onclick="goCover()">🐛 ← 이전 장 (표지)</button>
+        <button class="btn bug-butter" onclick="goPoem(0, 'next')">🦋 다음 장 (1번 시) →</button>
+      </div>
+    </section>
+
+    <!-- 3. 전체 목차 화면 -->
+    <section id="view-toc" class="hidden">
+      <div class="toc-panel">
+        <div class="toc-head">
+          <h2>🐝 전체 목차 · 동시 100편</h2>
+          <input id="toc-search" class="toc-search" type="search" placeholder="시 제목 검색 (예: 별, 로봇, 엄마)" oninput="renderToc()">
+        </div>
+        <div id="toc-container"></div>
+      </div>
+    </section>
+
+    <!-- 4. 책장 넘기는 동시 읽기 화면 -->
+    <section id="view-reader" class="hidden">
+      <div class="reader-toolbar">
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <select id="part-select" aria-label="부 선택" onchange="goPoem(Number(this.value)*10, 'next')"></select>
+            <select id="font-select" aria-label="글자체 선택" onchange="changeFont(this.value)">
+              <option value="'Gaegu', 'NanumSquareRound', '맑은 고딕', sans-serif">글자체: 동화 손글씨</option>
+              <option value="'Jua', 'Gaegu', '맑은 고딕', sans-serif">글자체: 둥근 그림책체</option>
+              <option value="'Gowun Batang', '바탕', serif">글자체: 다정한 바탕체</option>
+            </select>
+            <select id="size-select" aria-label="글자 크기 선택" onchange="changeSize(this.value)">
+              <option value="18px">크기: 보통</option>
+              <option value="20px" selected>크기: 크게 (추천)</option>
+              <option value="24px">크기: 아주 크게</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <select id="rate-select" aria-label="낭송 속도">
+              <option value="0.75">속도: 느림</option>
+              <option value="0.88" selected>속도: 보통</option>
+              <option value="1.05">속도: 빠름</option>
+            </select>
+            <select id="voice-select" aria-label="한국어 목소리 선택"></select>
+            <button class="btn bug-bee" onclick="speakPoem()">🐝 시 듣기</button>
+            <button class="btn bug-lady" id="btn-autoplay" onclick="toggleAutoPlay()">🐞 연속낭송</button>
+            <button class="btn bug-snail" onclick="stopSpeech()">🐌 정지</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="open-book-shell" id="book-swipe-zone">
+        <article class="open-book">
+          <div class="flip-sheet" id="reader-flip-sheet"></div>
+          <div class="corner-hit corner-prev" onclick="turnPrev()" title="이전 장 넘기기">◀ 이전</div>
+          <div class="corner-hit corner-next" onclick="turnNext()" title="다음 장 넘기기">다음 ▶</div>
+
+          <div class="page-left">
+            <div id="poem-art-slot" style="width:100%;display:flex;justify-content:center;"></div>
+            <p class="illust-caption" id="poem-art-caption"></p>
+          </div>
+          <div class="page-right">
+            <div class="poem-header">
+              <span class="part-pill" id="poem-part-badge"></span>
+              <h2 class="poem-title" id="poem-title"></h2>
+              <p class="poem-author">명도재 이명우 지음</p>
+            </div>
+            <div class="poem-body-card" id="poem-card">
+              <div class="poem-text" id="poem-body"></div>
+            </div>
+            <div class="poem-footer">
+              <span id="poem-number"></span>
+              <span>내 주머니 속에 작은 별 하나</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn bug-pillar" id="btn-prev" onclick="turnPrev()">🐛 ← 이전 장</button>
+        <button class="btn bug-butter" id="btn-next" onclick="turnNext()">🦋 다음 장 →</button>
+      </div>
+      <p class="notice" id="reader-notice" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="poems-data.js"></script>
+  <script src="illustrations.js"></script>
+  <script>
+    let currentIdx = 0;
+    let sfxEnabled = true;
+    let autoPlayEnabled = false;
+    let bgmPlaying = false;
+    let bgmTimer = null;
+    let audioCtx = null;
+
+    const el = id => document.getElementById(id);
+
+    el("preface-body").textContent = BOOK_META.preface;
+    el("part-select").replaceChildren(
+      ...PARTS.map((p, idx) => new Option(p.title, idx))
+    );
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playPageFlipSound() {
+      if (!sfxEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const duration = 0.22;
+      const bufferSize = Math.floor(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const env = Math.sin((i / bufferSize) * Math.PI);
+        data[i] = (Math.random() * 2 - 1) * env * 0.16;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1400, ctx.currentTime);
+      filter.Q.value = 1.1;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.35, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      el("btn-sfx").textContent = sfxEnabled ? "🐌 책넘김소리" : "🐌 소리끔";
+      el("btn-sfx").classList.toggle("btn-active", sfxEnabled);
+    }
+    el("btn-sfx").classList.add("btn-active");
+
+    const MUSIC_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 880.0, 659.25];
+    let noteStep = 0;
+
+    function playMusicBoxNote() {
+      if (!bgmPlaying) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const freq = MUSIC_NOTES[noteStep % MUSIC_NOTES.length];
+      noteStep++;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 1.45);
+    }
+
+    function toggleBgm() {
+      bgmPlaying = !bgmPlaying;
+      const btn = el("btn-bgm");
+      if (bgmPlaying) {
+        ensureAudioCtx();
+        btn.classList.add("btn-active");
+        btn.textContent = "🪲 오르골 켜짐";
+        playMusicBoxNote();
+        bgmTimer = setInterval(playMusicBoxNote, 950);
+      } else {
+        btn.classList.remove("btn-active");
+        btn.textContent = "🪲 별빛오르골";
+        if (bgmTimer) clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith("ko"));
+      const sel = el("voice-select");
+      if (!voices.length) {
+        sel.replaceChildren(new Option("기본 한국어", ""));
+        return;
+      }
+      sel.replaceChildren(
+        ...voices.map((v, idx) => new Option(v.name.replace(/Microsoft |Google /g, ""), idx))
+      );
+    }
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function triggerPageFlip(direction) {
+      const sheet = el("reader-flip-sheet");
+      if (!sheet || !direction) return;
+      sheet.classList.remove("flip-next", "flip-prev");
+      void sheet.offsetWidth;
+      sheet.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+      playPageFlipSound();
+    }
+
+    function hideAllViews() {
+      ["view-cover", "view-preface", "view-toc", "view-reader"].forEach(id => {
+        el(id).classList.add("hidden");
+      });
+    }
+
+    function goCover() {
+      stopSpeech();
+      hideAllViews();
+      el("view-cover").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goPreface() {
+      stopSpeech();
+      playPageFlipSound();
+      hideAllViews();
+      el("view-preface").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToc() {
+      stopSpeech();
+      hideAllViews();
+      renderToc();
+      el("view-toc").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goPoem(idx, flipDir = null, keepAuto = false) {
+      if (!keepAuto) stopSpeech();
+      hideAllViews();
+      currentIdx = Math.max(0, Math.min(POEMS.length - 1, idx));
+      const [num, title, body] = POEMS[currentIdx];
+      const partIdx = Math.floor(currentIdx / 10);
+      const part = PARTS[partIdx];
+
+      el("view-reader").classList.remove("hidden");
+      el("part-select").value = partIdx;
+
+      const badge = el("poem-part-badge");
+      badge.textContent = `${part.icon} ${part.title}`;
+      badge.style.setProperty("--part-bg", part.color);
+      badge.style.setProperty("--part-ink", part.accent);
+
+      el("poem-title").textContent = `${String(num).padStart(3, "0")}. ${title}`;
+      renderPoemBody(body);
+      el("poem-number").textContent = `${num} / ${POEMS.length} 쪽`;
+      el("poem-art-slot").innerHTML = renderPoemIllustration(num, title);
+      el("poem-art-caption").textContent = `「${title}」 그림 이야기`;
+
+      el("btn-prev").disabled = false;
+      el("btn-next").disabled = currentIdx === POEMS.length - 1;
+      el("reader-notice").textContent = "";
+
+      if (flipDir) triggerPageFlip(flipDir);
+      fitPoemToPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPoemBody(body) {
+      const container = el("poem-body");
+      container.replaceChildren();
+      container.classList.remove("two-col");
+      body.split(/\n{2,}/).forEach(stanza => {
+        const p = document.createElement("p");
+        p.className = "stanza";
+        p.textContent = stanza;
+        container.appendChild(p);
+      });
+    }
+
+    function fitPoemToPage() {
+      const card = el("poem-card");
+      const textEl = el("poem-body");
+      if (!card || !textEl) return;
+
+      const baseSize = parseFloat(el("size-select")?.value || "20");
+      textEl.classList.remove("two-col");
+      textEl.style.fontSize = baseSize + "px";
+
+      if (card.scrollHeight > card.clientHeight + 2) {
+        textEl.classList.add("two-col");
+      }
+
+      let size = baseSize;
+      while (card.scrollHeight > card.clientHeight + 2 && size > 13) {
+        size -= 1;
+        textEl.style.fontSize = size + "px";
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (!el("view-reader").classList.contains("hidden")) fitPoemToPage();
+    });
+
+    function turnPrev() {
+      if (currentIdx > 0) goPoem(currentIdx - 1, "prev");
+      else goPreface();
+    }
+
+    function turnNext() {
+      if (currentIdx < POEMS.length - 1) goPoem(currentIdx + 1, "next");
+    }
+
+    function renderToc() {
+      const q = el("toc-search").value.trim();
+      const container = el("toc-container");
+      container.replaceChildren();
+
+      PARTS.forEach((part, partIdx) => {
+        const slice = POEMS.slice(partIdx * 10, partIdx * 10 + 10)
+          .filter(([, title, body]) => !q || title.includes(q) || body.includes(q));
+        if (!slice.length) return;
+
+        const card = document.createElement("div");
+        card.className = "toc-part-card";
+        card.style.background = part.color;
+
+        const h3 = document.createElement("h3");
+        h3.className = "toc-part-title";
+        h3.style.color = part.accent;
+        h3.textContent = `${part.icon} ${part.title}`;
+        card.appendChild(h3);
+
+        const grid = document.createElement("div");
+        grid.className = "toc-grid";
+        slice.forEach(([num, title]) => {
+          const btn = document.createElement("button");
+          btn.className = "toc-item";
+          btn.textContent = `${String(num).padStart(3, "0")}. ${title}`;
+          btn.onclick = () => goPoem(num - 1, "next");
+          grid.appendChild(btn);
+        });
+        card.appendChild(grid);
+        container.appendChild(card);
+      });
+    }
+
+    function changeFont(fontFamily) {
+      document.documentElement.style.setProperty("--poem-font", fontFamily);
+      fitPoemToPage();
+    }
+
+    function changeSize(size) {
+      document.documentElement.style.setProperty("--poem-size", size);
+      fitPoemToPage();
+    }
+
+    function toggleAutoPlay() {
+      autoPlayEnabled = !autoPlayEnabled;
+      const btn = el("btn-autoplay");
+      btn.textContent = autoPlayEnabled ? "🐞 연속: 켬" : "🐞 연속낭송";
+      btn.classList.toggle("btn-active", autoPlayEnabled);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+      }
+      el("poem-card")?.classList.remove("speaking");
+      if (el("reader-notice")) el("reader-notice").textContent = "";
+    }
+
+    function speakText(text, isPoemReader = true) {
+      if (!("speechSynthesis" in window)) {
+        el("reader-notice").textContent = "이 브라우저는 음성 낭송을 지원하지 않습니다.";
+        return;
+      }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = parseFloat(el("rate-select")?.value || "0.88");
+
+      const koVoices = speechSynthesis.getVoices().filter(v => v.lang.startsWith("ko"));
+      const selectedIdx = parseInt(el("voice-select")?.value, 10);
+      if (koVoices.length && !isNaN(selectedIdx) && koVoices[selectedIdx]) {
+        u.voice = koVoices[selectedIdx];
+      } else if (koVoices.length) {
+        u.voice = koVoices[0];
+      }
+
+      if (isPoemReader) {
+        el("poem-card").classList.add("speaking");
+        el("reader-notice").textContent = "🐝 따뜻한 목소리로 동시를 낭송하고 있어요...";
+      }
+
+      u.onend = () => {
+        el("poem-card")?.classList.remove("speaking");
+        if (isPoemReader && autoPlayEnabled && currentIdx < POEMS.length - 1) {
+          el("reader-notice").textContent = "🦋 다음 장으로 넘어갑니다...";
+          setTimeout(() => {
+            if (!autoPlayEnabled) return;
+            goPoem(currentIdx + 1, "next", true);
+            setTimeout(() => speakPoem(), 550);
+          }, 700);
+        } else if (isPoemReader) {
+          el("reader-notice").textContent = "";
+        }
+      };
+
+      u.onerror = () => {
+        el("poem-card")?.classList.remove("speaking");
+        el("reader-notice").textContent = "음성 재생에 실패했습니다. 기기의 한국어 음성 설정을 확인해 주세요.";
+      };
+
+      speechSynthesis.speak(u);
+    }
+
+    function speakPoem() {
+      const [, title, body] = POEMS[currentIdx];
+      speakText(`${title}。 ${body}`, true);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (!el("view-cover").classList.contains("hidden")) {
+        if (e.key === "ArrowRight") goPreface();
+        return;
+      }
+      if (!el("view-preface").classList.contains("hidden")) {
+        if (e.key === "ArrowLeft") goCover();
+        if (e.key === "ArrowRight") goPoem(0, "next");
+        return;
+      }
+      if (el("view-reader").classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") turnPrev();
+      if (e.key === "ArrowRight") turnNext();
+    });
+
+    let touchStartX = 0;
+    const swipeZone = el("book-swipe-zone");
+    swipeZone.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    swipeZone.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (dx < -55) turnNext();
+      else if (dx > 55) turnPrev();
+    }, { passive: true });
+  </script>
+</body>
+</html>
