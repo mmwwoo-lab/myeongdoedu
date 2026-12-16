@@ -1,0 +1,26 @@
+{
+  "engine": "gTTS (ko)",
+  "genre": "논문",
+  "rate": 1.0,
+  "file": "sample.mp3",
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3",
+        "sample_rate": "44100",
+        "channels": 1,
+        "bit_rate": "128000"
+      }
+    ],
+    "format": {
+      "duration": "16.509388",
+      "size": "264611"
+    }
+  },
+  "integrated_lufs": "-19.45",
+  "true_peak_dbtp": "-2.93",
+  "decode": "PASS",
+  "human_listening": "not performed"
+}
