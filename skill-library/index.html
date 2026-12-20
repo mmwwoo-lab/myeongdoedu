@@ -27,7 +27,7 @@ function setup70(card,status){
   pick.onchange=refresh;pick.value='22';refresh();
   btn.onclick=()=>copy(sampleData[Number(pick.value)].text,status);
   row.append(open,btn);
-  [['23선 전체 보기',''],['예제집 MD 저장','prompts.md'],['SKILL.md 저장','SKILL.md']].forEach(([name,file])=>{const a=el('a','',name);a.href=sampleBase+file;if(file)a.download=file;links.append(a)});
+  [['23선 전체 보기',''],['경주 3D 체험','gyeongju/'],['예제집 MD 저장','prompts.md'],['SKILL.md 저장','SKILL.md']].forEach(([name,file])=>{const a=el('a','',name);a.href=sampleBase+file;if(file.endsWith('.md'))a.download=file;links.append(a)});
   panel.append(lab,pick,row,links);card.insertBefore(panel,status);
 }
 function selectSample(q){

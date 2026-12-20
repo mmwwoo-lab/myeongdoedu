@@ -1,0 +1,367 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b1c"><title>경주의 천 년, 탑이 있던 자리 · 명도재</title>
+<style>
+:root{color-scheme:dark;--bg:#101919;--muted:#b3c4be;--gold:#f3cf8c;--rule:#334240}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#243333,var(--bg) 65%);color:#faf6eb;font:16px/1.65 'Pretendard','Malgun Gothic',sans-serif;word-break:keep-all}button,a,input{touch-action:manipulation}button,a{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #50625f;background:#21302f;padding:8px 15px;border-radius:8px;line-height:1.45}button:hover,a:hover{color:#ffdc9b;border-color:#f1cc89}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffcb72;outline-offset:2px}a{color:var(--gold);text-underline-offset:4px}h1,h2,p{margin:0}h1,.era,h2{font-family:'Noto Serif KR','Nanum Myeongjo',Batang,serif}main{max-width:1216px;width:94%;margin:auto;padding:18px 0 32px}header,.line,.buttons,.timeline,.foot,.mast{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:16px}h1{letter-spacing:-.06em;font-size:clamp(22px,2.2vw,36px);font-weight:600;line-height:1.36}.mast{justify-content:flex-start;gap:16px}.seal{background:#974233;display:grid;place-content:center;padding:6px 8px;border:1px solid #f4ac84;outline:2px solid #974233;border-radius:3px;line-height:1.07;font:600 18px/1.07 Batang,serif}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.16em}.hint{font-size:14px;color:var(--muted)}.player{background:#142221;overflow:hidden;border-radius:13px;border:1px solid #465552;box-shadow:0 20px 55px #030a0a55}
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(#637c93,#e6c49e);isolation:isolate;container-type:inline-size}.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.shade{inset:0;position:absolute;pointer-events:none;background:linear-gradient(180deg,#13232e66,transparent 20%,transparent 72%,#11160f8f),radial-gradient(ellipse at center,transparent 50%,#241c0e35);color:white;text-shadow:0 2px 9px #08131399}.pos{position:absolute;left:3.4%;top:5%;font-size:clamp(10px,1.25cqw,16px);font-weight:600;letter-spacing:.05em}.badge{position:absolute;top:4%;right:3%;border:1px solid #fff7db88;border-radius:4px;padding:.18em .7em;font-size:clamp(11px,1.25cqw,16px);background:#151e22a1}.caption{position:absolute;left:3.5%;bottom:5%;line-height:1.35}.era{font-size:clamp(17px,3cqw,40px);font-weight:600;letter-spacing:-.035em}.sub{font-size:clamp(11px,1.45cqw,19px);margin-top:.35em;letter-spacing:.03em}.compass{position:absolute;right:3.5%;bottom:5%;text-align:center;font-size:clamp(11px,1.25cqw,16px)}.compass i{display:block;margin:0 auto 4px;width:15px;height:26px;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);background:linear-gradient(90deg,#fff 50%,#dec49a 50%)}.panel{padding:14px 20px 17px}.line{flex-wrap:wrap}.buttons{justify-content:flex-start;gap:7px;flex-wrap:wrap}button.main{background:#f6d79b;color:#18221f;border-color:#f6d79b;min-width:105px;font-weight:700}button[aria-pressed=true],.chapters button.active{color:var(--gold);background:#342f25;border-color:#bb985f}.time{font-variant-numeric:tabular-nums;font-size:14px;color:#dfdfd4}.timeline{margin:12px 0 10px;gap:16px;font-size:14px}.timeline label{color:var(--gold);font-weight:bold;min-width:64px}input[type=range]{flex:1;min-width:50px;accent-color:var(--gold);height:21px;margin:0;cursor:pointer}.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.chapters button{font-size:14px;background:#1d2c2b;border-color:#354c48;padding:8px 4px}.chapters b{margin-right:7px;font-variant-numeric:tabular-nums}.foot{margin:14px 1px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.foot button{font-size:14px;color:#efd5a2;padding:6px 10px;background:none}details{border-top:1px solid var(--rule);margin-top:10px;padding:14px 0}summary{font-size:17px;cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;line-height:1.65;table-layout:fixed}td,th{padding:12px 15px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{color:#e9cd96;background:#1c2929}td:first-child,th:first-child{width:20%;color:#efcf94}.note,details p{font-size:15px;color:#c5d0ca;margin-top:10px}.stage:fullscreen{height:100vh;background:black;display:grid;place-items:center}.stage:fullscreen canvas{height:min(100vh,56.25vw);width:min(100vw,177.77778vh)}#exit{display:none;position:absolute;right:3%;top:17%;background:#172021bf;font-size:14px}.stage:fullscreen #exit{display:flex;gap:5px}.stage:fullscreen #exit button{font-size:13px;padding:6px}.stage:fullscreen .shade{width:min(100vw,177.77778vh);height:min(100vh,56.25vw);inset:auto}.error{position:absolute;inset:0;display:grid;place-items:center;background:#183335;text-align:center;padding:30px}.error[hidden]{display:none}
+@media(max-width:800px){.hint,header .eyebrow{display:none}.panel{padding:10px}button{font-size:14px;padding:8px 10px}.line{gap:7px}.chapters b{display:block;margin:0}.chapters button{font-size:12px;line-height:1.45}td,th{padding:8px 6px;font-size:13px}table{word-break:normal}main{width:96%;padding-top:12px}.foot{font-size:13px}.seal{font-size:14px}header{margin:0 4px 12px}.mast{gap:9px}.time{font-size:12px}button.main{min-width:88px}.timeline{gap:8px;margin:9px 0}.timeline span{font-size:12px}.pos{max-width:62%}.compass i{height:16px;width:11px}.buttons{gap:5px}.sub{max-width:73vw}.caption{bottom:6%}}@media(max-width:460px){.stage{border-radius:0}.buttons button{font-size:13px}.chapters{gap:4px}.line>.buttons:last-child{width:100%}.line>.buttons:last-child button:first-child{flex:1}.foot{gap:6px}.compass{bottom:6%}.pos{font-size:9px}.stage .badge{font-size:10px}.mast h1{font-size:20px}.eyebrow{font-size:11px}}
+</style></head>
+<body><main><header><div class="mast"><div class="seal" aria-label="명도">明<br>道</div><div><div class="eyebrow">명도재 &nbsp; · &nbsp; 경주 황룡사지 &nbsp; / &nbsp; 1026 — 2026</div><h1>경주의 천 년, 탑이 있던 자리</h1></div></div><div class="hint">마우스나 손가락으로 화면을 움직여 보세요</div></header>
+<div class="player">
+<div id="stage" class="stage"><canvas id="view" tabindex="0" aria-label="황룡사지 3차원 풍경. 드래그 또는 방향키로 시선을 돌리고 스페이스바로 재생합니다."></canvas>
+<div class="shade"><div class="pos">경주 황룡사지 &nbsp; / &nbsp; 중문에서 북쪽으로</div><div id="badge" class="badge">추정 복원</div><div class="caption"><div id="era" class="era">1026년 · 고려</div><div class="sub" id="sub">새벽 안개 너머, 아홉 층의 처마</div></div><div class="compass"><i id="north"></i>북</div></div>
+<div id="exit"><button id="fp">재생</button><button id="fx">화면 축소</button></div><div id="err" class="error" hidden>3D 화면을 열 수 없습니다. 하드웨어 가속을 켠 최신 브라우저에서 열어 주세요.</div></div>
+<div class="panel"><div class="line"><div class="buttons"><button class="main" id="play">▶ 재생</button><button id="again">↺ 다시 보기</button><button id="sound" aria-pressed="false">소리 켜기</button><span class="time" id="clock">00.0 / 22초</span></div><div class="buttons"><button id="compare" aria-pressed="false">천 년 전과 지금</button><button id="near">탑터 가까이</button><button id="reset">정면</button><button id="full">전체 화면</button></div></div>
+<div class="timeline"><label id="year" for="years">1026년</label><span>1026</span><input type="range" min="1026" max="2026" value="1026" id="years" aria-label="연도 선택"><span>2026</span></div>
+<div class="chapters" id="chap"><button data-t="4.2"><b>1026</b>고려</button><button data-t="6.55"><b>1238</b>소실</button><button data-t="10.2"><b>조선</b>옛 절터</button><button data-t="16.35"><b>1976</b>발굴</button><button data-t="21.85"><b>2026</b>경주</button></div></div>
+</div>
+<div class="foot"><span id="guide">재생을 누르면 22초 동안 다섯 시대를 여행합니다. 소리는 직접 켤 수 있습니다.</span><div class="buttons"><button id="csv">카메라 경로 CSV</button><button id="facts">근거표 열기</button></div></div>
+<details id="research"><summary>장면별 사료와 추정한 부분</summary>
+<p>황룡사 중문 쪽에서 목탑지 중심을 바라보는 교육용 3D 해석입니다. 시간은 장면별로 압축했습니다. 연도 슬라이더는 가까운 대표 장면을 보여 주며, 중간 연도의 개별 사건이나 매년의 모습을 보증하지 않습니다.</p>
+<table><thead><tr><th>장면</th><th>자료에서 확인한 내용</th><th>작품에서 정한 표현</th></tr></thead><tbody><tr><td>0~5초 · 1026년 고려</td><td>경주시 연혁에는 645년 목탑 완공이 나온다. 국사편찬위원회 주석은 953년 낙뢰 뒤 1021년에 다시 세웠다고 전한다. 따라서 첫 장면은 고려의 중건 이후다. [1][2]</td><td>앞·옆면 7칸과 약 80m라는 연구상 규모를 참고했다. 아홉 지붕의 곡선, 상륜부, 단청과 건물 배치는 추정 복원이다. 안개와 마당의 그림자는 새벽을 표현한다. [3]</td></tr><tr><td>5~9초 · 1238년 소실</td><td>고려 고종 25년 몽골 침입 때 황룡사가 불탔다. [1][5]</td><td>실제 화재 진행 기록은 재현하지 않았다. 붉은 빛과 연기로 건물을 가린 뒤 남은 하늘을 보여 준다. 잔해의 위치는 연출이다.</td></tr><tr><td>9~13초 · 조선 시대</td><td>소실 뒤 남은 절터에서 후대에 목탑지와 초석이 확인된다. [1][4]</td><td>시간의 경과를 풀과 서리로 압축했다. 특정 연도의 토지 이용, 마을 배치, 식생이나 날씨를 확정하지 않는다.</td></tr><tr><td>13~17초 · 1976년 발굴</td><td>경주시와 국가유산청은 1976년부터 발굴 조사를 시작했다고 설명한다. [1][5]</td><td>격자, 조사 말뚝, 흙더미와 초석이 드러나는 순서는 조사 과정을 설명하기 위한 장치다. 4초는 여러 해의 작업을 상징한다.</td></tr><tr><td>17~22초 · 2026년 경주</td><td>주초석의 배열 및 중심 초석 위의 큰 돌은 목탑지 조사 기록을 참고했다. 중문·목탑·금당이 남북으로 이어진 축에 시점을 맞췄다. [1][3][4]</td><td>사역 안에는 탑과 전각을 다시 세우지 않았다. 초석의 개별 위치와 보존 상태는 단순화했다. 경주 시가지·능선·노을은 상상도이며 2026년 현장 실측이나 항공 촬영이 아니다.</td></tr></tbody></table>
+<p>처음과 마지막 장면에서 울리는 소리는 금속 풍탁의 울림을 합성했습니다. 당시의 소리나 현재 현장의 실황 녹음이 아닙니다. ‘천 년 전과 지금’을 거듭 누르면 같은 눈높이와 화각에서 두 시점을 비교할 수 있습니다.</p>
+<p><a href="https://gyeongju.go.kr/tour/page.do?chaNo=3230&amp;cmd=2&amp;mnu_uid=4798" target="_blank" rel="noopener noreferrer">[1] 경주시 문화관광 · 경주 황룡사지</a><br><a href="https://db.history.go.kr/ancient/level.do?levelId=sg_011r_0040_0230" target="_blank" rel="noopener noreferrer">[2] 국사편찬위원회 · 한국 고대 사료 DB 『삼국사기』 황룡사탑 주석</a><br><a href="https://encykorea.aks.ac.kr/Article/E0065127" target="_blank" rel="noopener noreferrer">[3] 한국민족문화대백과사전 · 황룡사 구층목탑</a><br><a href="https://encykorea.aks.ac.kr/Article/E0065128" target="_blank" rel="noopener noreferrer">[4] 한국민족문화대백과사전 · 황룡사 목탑지 사리장엄구</a><br><a href="https://my.heritage.go.kr/public/commentary/culSelectDetail.do?ccbaAsno=0000060000000&amp;ccbaCpno=1333700060000&amp;ccbaCtcd=37&amp;ccbaKdcd=13" target="_blank" rel="noopener noreferrer">[5] 국가유산청 · 사적 경주 황룡사지</a></p></details>
+<details><summary>카메라와 조작 방법</summary><p>탑터 중심이 원점입니다. 동쪽은 +X, 북쪽은 −Z, 위쪽은 +Y입니다. 미터를 단위로 삼은 연출 좌표이며 지리 측량값과는 차이가 있습니다. 0~17초에는 중문 쪽의 고정 카메라로 같은 중심축과 능선을 유지합니다. 17~22초에는 완만하게 상승하며 시가지를 보여 줍니다. CSV는 24fps 기준 528프레임과 22초 끝점을 포함합니다.</p><p>화면을 드래그하거나 방향키로 시선을 돌리세요. ‘정면’을 누르면 기본 방향으로 돌아갑니다. 화면에 초점이 있을 때 스페이스바로 재생과 정지를 전환할 수 있습니다. 연도 슬라이더는 방향키로 한 해씩 이동합니다. 전체 화면에서 나가려면 Esc를 누르세요.</p></details>
+<div class="foot"><span><a href="/skill-library/#skill-70">스킬 도서관</a> &nbsp; · &nbsp; 명도재 이명우 &nbsp; · &nbsp; 역사와 공간을 잇는 3D 실습</span><span>Three.js r160 &nbsp; / &nbsp; 16:9 &nbsp; / &nbsp; 22초</span></div>
+</main>
+<script src="/skill-library/prompts-23/gyeongju/three.min.js"></script><script>'use strict';
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),S=(a,b,x)=>{let f=clamp((x-a)/(b-a));return f*f*(3-2*f)},mix=(a,b,t)=>a+(b-a)*t,pi=Math.PI,TAU=pi*2;
+function path(t){
+ const f=S(17,22,t);return [0,20+32*f,94+4*f,0,35-4*f,0,49+5*f]
+}
+function yearOf(t){
+ if(t<5)return 1026;
+ if(t<9)return 1238;
+ if(t<13)return Math.floor(mix(1392,1910,(t-9)/4));
+ return t<17?1976:2026
+}
+function csv(){
+ let lines=['frame,time_s,year,x_m,y_m,z_m,look_x_m,look_y_m,look_z_m,vertical_fov_deg'];
+ for(let i=0;i<=528;i++){let t=i/24;lines.push([i,t.toFixed(6),yearOf(t),...path(t).map(v=>v.toFixed(6))].join(','))}
+ return lines.join('\n')+'\n'
+}
+if(typeof document==='undefined'){module.exports={path,yearOf,csv};}else{try{run()}catch(err){$('err').hidden=false;console.error(err)}}
+function run(){
+const T=THREE,canvas=$('view'),V=(...a)=>new T.Vector3(...a),C=v=>new T.Color(v),scene=new T.Scene(),cam=new T.PerspectiveCamera(49,16/9,.4,3200);
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+renderer.outputColorSpace=T.SRGBColorSpace;
+const fog=scene.fog=new T.FogExp2(0xf2ddbc,.003);
+const amb=new T.HemisphereLight(0xfff8e8,0xd6bb90,1.7),sun=new T.DirectionalLight(0xffe3b6,2.1);scene.add(amb,sun);
+let seed=66301;function R(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const group=()=>{let g=new T.Group();scene.add(g);return g};
+const temple=group(),field=group(),city=group(),dig=group(),remain=group(),always=group(),meadow=group(),ruin=group();
+const colors=new Map();function color(c){if(!colors.has(c))colors.set(c,C(c));return colors.get(c)}
+let positions=[],cols=[],normals=[];
+function tri(a,b,c,col,f=1){
+ const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],l=c[0]-a[0],m=c[1]-a[1],n=c[2]-a[2];
+ const nx=v*n-w*m,ny=w*l-u*n,nz=u*m-v*l,L=Math.hypot(nx,ny,nz)||1,k=color(col);
+ for(let p of [a,b,c]){positions.push(...p);cols.push(k.r*f,k.g*f,k.b*f);normals.push(nx/L,ny/L,nz/L)}
+}
+function quad(a,b,c,d,col,f=1){tri(a,b,c,col,f);tri(a,c,d,col,f)}
+function finish(parent,lit=true){
+ const geo=new T.BufferGeometry();for(let [n,a] of [['position',positions],['color',cols],['normal',normals]])geo.setAttribute(n,new T.Float32BufferAttribute(a,3));
+ let mat=new (lit?T.MeshLambertMaterial:T.MeshBasicMaterial)({vertexColors:true,side:T.DoubleSide});let mesh=new T.Mesh(geo,mat);parent.add(mesh);positions=[];cols=[];normals=[];return mesh
+}
+function box(x,y,z,w,h,d,col,k=1){
+ let i=x-w/2,j=x+w/2,b=y-h/2,t=y+h/2,m=z-d/2,n=z+d/2;
+ const a=[i,b,n],q=[j,b,n],c=[j,t,n],e=[i,t,n],f=[i,b,m],g=[j,b,m],r=[j,t,m],s=[i,t,m];
+ quad(a,q,c,e,col,k);quad(q,g,r,c,col,k);quad(g,f,s,r,col,k);quad(f,a,e,s,col,k);quad(e,c,r,s,col,k);quad(f,g,q,a,col,k*.7)
+}
+function lathe(x,y,z,rad,top,h,col,n=10,f=1){
+ let p=(i,r,a)=>[x+r*Math.cos(TAU*i/n),y+a,z+r*Math.sin(TAU*i/n)];
+ for(let i=0;i<n;i++){quad(p(i,rad,0),p(i,top,h),p(i+1,top,h),p(i+1,rad,0),col,f);if(top)tri([x,y+h,z],p(i+1,top,h),p(i,top,h),col,f)}
+}
+function line(a,b,r,col,n=5){
+ let d=V(...b).sub(V(...a)).normalize(),u=V(0,1,0);if(Math.abs(d.y)>.94)u=V(0,0,1);u.cross(d).normalize().multiplyScalar(r);let v=V().crossVectors(d,u);
+ const p=(a,i)=>[0,1,2].map((j)=>a[j]+u.getComponent(j)*Math.cos(i*TAU/n)+v.getComponent(j)*Math.sin(i*TAU/n));
+ for(let i=0;i<n;i++)quad(p(a,i),p(a,i+1),p(b,i+1),p(b,i),col)
+}
+function pebble(x,y,z,r,h,col,fac=1,n=8,ratio=.88){
+ const a=[],b=[],t=[],off=R()*.8;for(let i=0;i<n;i++){let ang=off+TAU*i/n,k=r*(.87+R()*.23),dx=k*Math.cos(ang),dz=k*ratio*Math.sin(ang);a.push([x+dx*.98,y,z+dz*.98]);b.push([x+dx,y+h*(.52+R()*.22),z+dz]);t.push([x+dx*.69,y+h*(.87+R()*.12),z+dz*.69])}
+ for(let i=0;i<n;i++){let j=(i+1)%n;quad(a[i],b[i],b[j],a[j],col,fac*.7);quad(b[i],t[i],t[j],b[j],col,fac);tri(t[j],t[i],[x,y+h,z],col,fac*1.07)}
+}
+const tile=0x3d494f,rim=0x798385,shadow=0x282321,vermilion=0x993e27,timber=0x653329,jade=0x397165,green=0x28544e,gold=0xe4ae56,cream=0xeed4a0;
+function roof(x,y,z,w,dep,h,ridge,detail){
+ const u=detail?36:14,steps=detail?6:4;
+ for(let side=0;side<4;side++){
+  const point=(i,j)=>{let q=2*i/u-1,t=j/steps,A=mix(w,ridge,t),B=dep*(1-t),H=y+h*(.42*t+.58*t*t)+h*(detail?.37:.28)*Math.pow(Math.abs(q),3.15)*Math.pow(1-t,1.45);
+  return side===0?[x+A*q,H,z+B]:side===1?[x+A,H,z-B*q]:side===2?[x-A*q,H,z-B]:[x-A,H,z+B*q]};
+  for(let i=0;i<u;i++){
+   for(let j=0;j<steps;j++){
+    let a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1);
+    quad(a,b,c,d,tile,.85+R()*.19);
+    if(detail&&i%2===0)line(a,d,.048,rim,3);if(i===0)line(a,d,detail?.16:.105,0x91a1a2,5);
+   }
+   let a=point(i,0),b=point(i+1,0),at=dy=>[a[0],a[1]-dy,a[2]],bt=dy=>[b[0],b[1]-dy,b[2]];
+   quad(a,b,bt(.23),at(.23),0x35404a);quad(at(.23),bt(.23),bt(.35),at(.35),cream);
+   quad(at(.35),bt(.35),bt(.55),at(.55),jade);quad(at(.55),bt(.55),[x,y-.26,z],[x,y-.26,z],0x4c3026);
+   if(detail){line(a,b,.09,rim,4);let p=point(i,0);lathe(p[0],p[1]-.3,p[2],.075,.08,.13,gold,4)}
+  }
+  let corner=point(0,0);
+  if(detail){let [a,b,c]=corner;lathe(a,b,c,.22,.02,.75,0x595c51,7);lathe(a,b-1.16,c,.035,.035,.94,timber,4);lathe(a,b-1.36,c,.19,.065,.3,gold,8);tri([a-.095,b-1.43,c],[a+.095,b-1.43,c],[a,b-1.9,c],gold)}
+ }
+ if(ridge>0)box(x,y+h,z,2*ridge+.35,.34,.42,0x666e72)
+}
+function wall(x,z,y,w,d,h,bays,depth,detail){
+ box(x,y+h*.5,z,w,h,d,0x402a23);
+ function band(yy,extra,ht,col){box(x,y+yy,z,w+extra,ht,d+extra,col)}
+ band(.25,.8,.48,timber);band(.53,.85,.08,gold);band(h-1.3,.72,.46,green);band(h-.97,1.1,.16,vermilion);band(h-.72,1.35,.29,jade);band(h-.4,1.62,.18,cream);
+ for(let s=0;s<4;s++){
+  let ew=s%2,sign=s<2?1:-1,n=ew?depth:bays,size=(ew?d:w)/n,out=(ew?w:d)/2;
+  function beam(v,off,yy,ww,dd,hh,col){box(x+(ew?sign*(out+off):v),y+yy,z+(ew?v:sign*(out+off)),ew?dd:ww,hh,ew?ww:dd,col)}
+  for(let i=0;i<n;i++){let a=(i-n*.5)*size,p=a+size/2;
+   beam(a,.05,h*.45,.35,.34,h*.9,vermilion);beam(a,.16,h-1.4,.76,.55,.35,green);beam(a,.38,h-1.04,.99,.84,.29,vermilion);
+   if(detail){
+    beam(a,.67,h-.65,.54,1.32,.3,jade);beam(a,.94,h-.43,1.05,1.65,.17,gold);
+    beam(p,.01,h*.47,size*.7,.05,h*.48,0x936446);
+    for(let q=-2;q<=2;q++)beam(p+size*q*.122,.07,h*.47,.06,.09,h*.48,0x472a1c);
+    for(let q=-1;q<=1;q++)beam(p,.08,h*(.47+q*.15),size*.74,.085,.065,0x42241e);
+    beam(p,.15,h-1.26,.35,.14,.14,gold);
+    if(y>5){beam(a,.84,.91,.15,.15,1.03,vermilion);beam(p,.84,1.37,size,.18,.15,vermilion);beam(p,.84,.88,size,.12,.09,gold);for(let j=1;j<4;j++)beam(a+j*size/4,.84,.89,.085,.085,.8,timber)}
+   }else{beam(p,.06,h*.48,size*.73,.1,h*.5,0xab8056)}
+  }
+ }
+}
+// Nine separate timber storeys. The central stone and the column grid share this origin.
+box(0,.49,0,29,.98,29,0xb0a18b);box(0,1.09,0,28.6,.24,28.6,0xd9c8a9);
+for(let i=0;i<6;i++)box(0,.1+i*.19,16.9-i*.45,5,.23,.54,0xc3b798);
+let floor=1.22;
+for(let i=0;i<9;i++){
+ let h=[9.45,7.75,7.3,7,6.7,6.35,6.05,5.65,5.22][i],w=22.4-1.79*i,b=i<3?7:i<6?5:3;
+ wall(0,0,floor,w,w,h-1.8,b,b,true);roof(0,floor+h-1.8,0,w/2+3.2-i*.066,w/2+3.2-i*.066,i===8?4.5:3.05,0,true);floor+=h;
+}
+let top=floor+2.68;
+lathe(0,top-.55,0,1.57,1.13,1.17,0x5b6261,12);lathe(0,top,0,.28,.09,15,0xbd8240,12);
+for(let i=0;i<9;i++){let y=top+.83+i*1.22,r=1.37-.105*i;lathe(0,y,0,r,r*.54,.39,gold,14);lathe(0,y-.16,0,r*.56,r,.17,0x976023,14)}
+lathe(0,top+12,0,.5,.85,.83,gold,10);lathe(0,top+12.83,0,.85,.06,1.3,gold,10);
+function hall(x,z,w,d,h){box(x,.4,z,w+2,.8,d+2,0xbaab94);wall(x,z,.8,w,d,h,Math.round(w/4),3,false);roof(x,h+.83,z,w/2+2.7,d/2+2.55,h*.72,Math.max(0,(w-d)/2),false)}
+hall(0,-58,46,20,10);for(let side of [-1,1]){hall(side*42,-41,23,14,7);hall(side*41,7,15,14,7.5);roof(side*41,12.2,7,9,8.5,4,0,false);for(let i=0;i<7;i++)hall(side*62,-76+i*23,10,22,4.4)}
+finish(temple);
+// Stone base and surviving traces
+for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+ let x=(i-3.5)*3.2,z=(j-3.5)*3.2;
+ pebble(x,.2,z,.76+R()*.19,.48+R()*.22,0x9c988b,.72+R()*.47);
+}
+for(let i=0;i<4;i++)for(let j=0;j<21;j++){
+ let pos=(j-10)*1.36;pebble(i<2?pos:(i===2?14:-14),.05,i<2?(i===0?14:-14):pos,.88,.31+R()*.17,0xa79f8a,.7+R()*.3,6)
+}
+box(0,.08,0,28,.38,28,0xa59c82);pebble(0,.24,0,2.3,.55,0x858371,1,9);
+box(0,1.28,0,1.83,1.3,1.84,0x8b8579);pebble(0,1.86,0,1.17,.23,0x918d82,1,7);
+for(let s of [-1,1])for(let j=-4;j<=4;j++)for(let k=0;k<3;k++)pebble(s*(28+k*3),0,j*4-44,1,.36,0x98988b,.96,6);
+finish(remain);
+for(let i=-4;i<=4;i++){
+ let x=i*4.5;line([x,.65,18],[x,.65,-18],.045,cream);line([18,.65,x],[-18,.65,x],.045,cream);
+ for(let j=-4;j<=4;j++){box(x,.49,j*4.5,.085,.98,.085,0x5f3926);box(x,.9,j*4.5,.096,.15,.096,0xf0d8aa)}
+}
+for(let j=-3;j<=3;j++){box(-20,.6,j*6,.16,1.2,.16,0xc24921);box(-20,1.1,j*6,.9,.52,.06,cream)}
+for(let i=0;i<42;i++){let a=R()*TAU,r=21+R()*3;pebble(Math.cos(a)*r,-.2,Math.sin(a)*r,1.4+R()*2,.6+R()*1.5,0x976b43,.6+R()*.45,7)}
+finish(dig);
+for(let i=0;i<170;i++){let x=(R()-.5)*30,z=(R()-.5)*28;pebble(x,0,z,1+R(),.3+R()*.78,0x3b332b,.65+R()*.4,5);if(i%3===0)line([x,.45,z],[x+R()*5-2,.45+R(),z+R()*4],.24,0x332522)}
+finish(ruin);
+// Living vegetation, terrain and distant streets
+function pine(x,z,h){
+ let tilt=h*(R()-.5)*.36;
+ line([x,0,z],[x+tilt*.28,h*.56,z],h*.043,0x544537);
+ line([x+tilt*.28,h*.56,z],[x+tilt,h*.88,z],h*.028,0x443932);
+ for(let j=0;j<5;j++){let a=j*2.38,r=(j===4?.04:.21)*h,dx=x+tilt*.75+Math.cos(a)*r,dz=z+Math.sin(a)*r,yy=h*(.52+j*.084);
+ line([x+tilt*.45,yy-h*.13,z],[dx,yy,dz],h*.016,0x4a3c30,4);pebble(dx,yy,dz,h*(.255-R()*.05),h*.21,j%2?0x3d5b41:0x486048,.62+R()*.37,6)}
+}
+for(let i=0;i<124;i++){let a=R()*TAU,r=108+95*R();pine(r*Math.cos(a),r*Math.sin(a),5+R()*12)}
+for(let s of [-1,1])for(let i=0;i<8;i++)pine(s*(42+R()*32),-40+R()*108,6+R()*10);
+finish(always);
+for(let i=0;i<1380;i++){
+ let a=R()*TAU,r=210+R()*510,x=r*Math.cos(a),z=r*Math.sin(a),h=5+R()*13;
+ if(R()<.09)h+=R()*34;
+ let w=6+R()*12;box(x,h/2,z,w,h,w*.73,[0xceaf8d,0xada092,0xc89b79,0x979696,0xc2b7b0][i%5],.8+R()*.25);
+ box(x,h+.55,z,w+.3,1.1,w*.73+.3,0x6e625c);
+ for(let j=3;j<h-1;j+=4)box(x,j,z+w*.365+.05,w*.8,1.4,.15,R()<.22?0xffcf74:0x625e63)
+}
+finish(city);
+for(let i=0;i<135;i++){let a=R()*TAU,r=210+R()*130;box(Math.cos(a)*r,2,Math.sin(a)*r,10,4,7,0x967b5a);lathe(Math.cos(a)*r,4,Math.sin(a)*r,7.7,2,3,0x686055,4)}
+finish(field);
+// Four overlapping ridges in the same world coordinates throughout.
+const ridges=[];
+function wave(a,b){return Math.cos(5*a+b)+.5*Math.sin(a*9-b*2)+.32*Math.sin(19*a+b)+.19*Math.cos(41*a+b)+.087*Math.sin(93*a)+.05*Math.sin(220*a+b)}
+for(let j=0;j<4;j++){
+ const dist=1400-j*245,ht=(.18-.031*j)*dist,N=520;
+ let pts=[];
+ for(let i=0;i<=N;i++){let a=i/N*TAU;pts.push([Math.sin(a)*dist,ht*(.93+wave(a,j+1)*.295)+R()*5,-Math.cos(a)*dist])}
+ for(let i=0;i<N;i++){let a=pts[i],b=pts[i+1];quad(a,b,[b[0],-16,b[2]],[a[0],-16,a[2]],0xffffff,.96+R()*.035)}
+ let mesh=finish(always,false);mesh.material.fog=false;ridges.push(mesh);
+}
+const noiseGL=`
+float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float noise(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fb(vec2 x){return .54*noise(x)+.27*noise(x*2.1+3.7)+.13*noise(x*4.5)+.06*noise(x*9.2);}
+`;
+const U={high:{value:V()},low:{value:V()},sunpos:{value:V()},time:{value:0},haze:{value:0},fire:{value:0},grass:{value:0},ice:{value:0},evening:{value:0},digging:{value:0},temple:{value:1}};
+let uniforms='uniform float time,haze,fire,grass,ice,evening,digging,temple;uniform vec3 high,low,sunpos; varying vec3 pos;';
+function surface(geometry,frag){
+ let mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:U,vertexShader:'varying vec3 pos;void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}',fragmentShader:uniforms+noiseGL+frag});
+ let mesh=new T.Mesh(geometry,mat);scene.add(mesh);return mesh
+}
+let sky=surface(new T.SphereGeometry(2600,36,22),`
+void main(){
+ vec3 d=normalize(pos-cameraPosition);
+ float y=max(0.,d.y),sep=distance(d,normalize(sunpos));
+ float light=exp(-sep*5.);
+ vec3 col=mix(low,high,1.-exp(-y*3.4));
+ vec2 uv=d.xz/max(.045,y+.04)*vec2(1.2,4.3)+vec2(.022*time,0.);
+ float clouds=smoothstep(.41,.76,fb(uv))*smoothstep(.03,.32,y);
+ col=mix(col, mix(low,vec3(1.,.902,.783),.33),clouds*.52);
+ col+=vec3(1.,.64,.27)*light*.66;
+ col=mix(col,vec3(1.,.976,.766),1.-smoothstep(.027,.03,sep));
+ col+=vec3(.91,.74,.63)*.045*noise(uv*4.);
+ col=mix(col,vec3(.88,.84,.755),haze*.36);col+=(hash(gl_FragCoord.xy)-.5)/255.;
+ gl_FragColor=vec4(col,1.);
+}`);
+const ground=surface(new T.PlaneGeometry(3600,3600),`
+void main(){
+ vec2 q=pos.xz;float farD=length(pos-cameraPosition),a=fb(q*.092),b=noise(q*.8),c=noise(q*6.);
+ float k=.76+.36*a+.075*b+.065*c;
+ vec3 earth=mix(vec3(.61,.464,.31),vec3(.88,.745,.537),a);
+ float bar=max(abs(q.x),abs(q.y));float yard=smoothstep(56.,69.,bar);
+ float path=1.-smoothstep(2.45,3.+a,abs(q.x));float g=max(yard,grass*(1.-.73*path));
+ g*=1.-digging*(1.-smoothstep(18.,24.,bar));g*=smoothstep(13.7,14.45,bar);
+ vec3 green=mix(vec3(.21,.305,.148),vec3(.66,.64,.309),a);
+ green=mix(green,vec3(.88,.89,.84),ice*smoothstep(.15,.57,b*.34+a));
+ vec3 col=mix(earth,green,g)*k;
+ vec2 cell=abs(fract(q/vec2(2.6,1.6))-.5);
+ col*=1.-(.06*temple*smoothstep(.481,.497,max(cell.x,cell.y))*(1.-yard));
+ float sh=1.-smoothstep(11.,13.,abs(q.y+q.x*.36));sh*=smoothstep(-75.,-53.,q.x)*(1.-smoothstep(10.,13.,q.x));
+ col*=1.-temple*.42*sh;
+ col*=.96-.22*(1.-smoothstep(14.,16.,bar));
+ col*=mix(vec3(1.),vec3(.87,.68,.61),evening);
+ col=mix(col,col*vec3(.45,.335,.32)+vec3(.4,.085,.017)*exp(-bar*.033),fire);
+ col=mix(col,low,smoothstep(53.,600.,farD)*.8+haze*.17);gl_FragColor=vec4(col,1.);
+}`);ground.rotation.x=-pi/2;
+// Blades and seed heads
+for(let i=0;i<22000;i++){
+ let x=(R()-.5)*159,z=R()*143-61;if(Math.max(Math.abs(x),Math.abs(z))<14.2||Math.abs(x)<3.1)continue;
+ let h=(.16+R()*.62)*(1+.46*Math.sin(x*.62+z*.18)),b=.06+.065*R();
+ let c=[0x828945,0x727f3c,0xa39d52,0x536a36,0xb3a665][i%5];tri([x-b,-.01,z],[x+b,-.01,z],[x+h*.31,h,z+.05],c);
+ if(i%5===0)tri([x+h*.21,h*.75,z],[x+h*.4,h,z],[x+h*.43,h*1.29,z],0xdbc384)
+}
+let blades=finish(meadow,false);
+// Soft smoke volumes rendered as overlapping world-space billboards.
+let puffs=[];
+function puffTexture(){
+ let c=document.createElement('canvas');c.width=c.height=128;let cx=c.getContext('2d');
+ for(let i=0;i<72;i++){let ang=R()*TAU,r=R()*38,x=64+Math.cos(ang)*r,y=64+Math.sin(ang)*r,sz=16+R()*16,g=cx.createRadialGradient(x,y,0,x,y,sz);
+ g.addColorStop(0,'rgba(255,255,255,.49)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(0,0,128,128)}
+ return new T.CanvasTexture(c)
+}
+let tex=puffTexture();
+for(let i=0;i<66;i++){
+ let smoke=i<47,sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthWrite:false,fog:false,color:smoke?0x655a52:0xece5c9}));
+ scene.add(sp);puffs.push({sp,smoke,x:(R()-.5)*(smoke?58:175),y:R()*75,z:smoke?16+R()*25:25+R()*22,size:smoke?36+R()*38:77+R()*65,phase:R()})
+}
+let emberPoints=new T.BufferGeometry(),sparks=[];for(let i=0;i<220;i++)sparks.push((R()-.5)*37,R()*45,R()*23+11);
+emberPoints.setAttribute('position',new T.Float32BufferAttribute(sparks,3));let ash=new T.Points(emberPoints,new T.PointsMaterial({color:0xffaa45,size:.27,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));scene.add(ash);
+let t=0,play=false,anchor=0,manual=null,compare=false,detail=false,yaw=0,pitch=0,ctx=null,volume=null,enabled=false,ringTimers=[],lastTag='',idle=0;
+const keys=[...$('chap').children];
+function bell(strength=1){
+ if(!enabled||!ctx)return;
+ let now=ctx.currentTime;
+ for(let [i,m] of [1,2.018,2.78,4.12,5.41,6.86].entries()){
+  let osc=ctx.createOscillator(),gain=ctx.createGain(),attack=now+.004,decay=2.4/(1+i*.34);
+  osc.type='sine';osc.frequency.value=693*m;osc.detune.value=i%2?4:-4;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(strength*.119/(1+i*.59),attack);gain.gain.exponentialRampToValueAtTime(.00004,attack+decay);
+  osc.connect(gain);gain.connect(volume);osc.start(now);osc.stop(attack+decay+.06);
+ }
+}
+function silence(){if(volume&&ctx){volume.gain.cancelScheduledValues(ctx.currentTime);volume.gain.setTargetAtTime(0,ctx.currentTime,.025)}}
+function enableVolume(){if(volume&&enabled)volume.gain.setTargetAtTime(.87,ctx.currentTime,.018)}
+$('sound').onclick=async()=>{
+ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('guide').textContent='이 브라우저에서 소리를 지원하지 않습니다.';return}ctx=new AC();volume=ctx.createGain();volume.connect(ctx.destination)}
+ if(ctx.state==='suspended')await ctx.resume();enabled=!enabled;
+ if(enabled){enableVolume();bell(.75);if(!play&&!compare&&t===0)start()}else silence();
+ $('sound').textContent=enabled?'소리 끄기':'소리 켜기';$('sound').setAttribute('aria-pressed',String(enabled))
+};
+const stageNames=['1026년 · 고려','1238년 · 몽골 침입','조선 시대 · 옛 절터','1976년 · 발굴 조사 시작','2026년 · 경주'];
+const subs=['새벽 안개 너머, 아홉 층의 처마','풍탁이 멎고, 하늘이 남았다','풀잎에 내린 서리, 다시 돋는 새순','흙 속에서 드러나는 초석의 줄','탑이 있던 자리에서 바라본 경주의 저녁'];
+function draw(){
+ const a=t<5?0:t<9?1:t<13?2:t<17?3:4;
+ const y=manual??yearOf(t);
+ const haze=.86*(1-S(0,4.25,t)),fire=S(5,5.92,t)*(1-S(7.02,8.68,t)),ev=S(16.7,21.87,t);
+ const grass=S(8.6,9.77,t),ice=a===2?Math.pow((1-Math.cos((t-9)*pi*1.16))*.5,2):0,digging=S(12.7,13.35,t)*(1-S(16.68,17,t));
+ const alive=t<7.02;
+ const season=a===2?Math.sin((t-9)*pi*1.16):0;
+ const modern=t>=17;
+ const warm=(1-S(4.8,8.96,t))*(1-fire);
+ for(let [name,value] of Object.entries({haze,fire,grass,ice,digging,evening:ev,time:t,temple:alive?1:0}))U[name].value=value;
+ const high=U.high.value.set(.21,.47,.66).lerp(V(.235,.351,.533),warm).lerp(V(.48,.57,.67),ice).lerp(V(.26,.245,.274),fire).lerp(V(.243,.203,.402),ev);
+ const low=U.low.value.set(.95,.887,.71).lerp(V(1,.723,.441),warm).lerp(V(.95,.96,1),ice).lerp(V(.995,.373,.15),fire).lerp(V(1,.483,.256),ev);
+ U.sunpos.value.set(.51-.032*t-ev*.39,.2+.14*S(1,4,t)+.13*grass-.30*ev,-1);
+ fog.color.setRGB(low.x,low.y,low.z,T.SRGBColorSpace);fog.density=.0021+haze*.009+fire*.005+ice*.002;
+ amb.color.copy(C(0xfff8e6)).lerp(C(0xc8ddf2),ice).lerp(C(0xb97251),fire).lerp(C(0xdebec9),ev);amb.intensity=1.58+.18*ice-.44*fire;
+ sun.position.set(135-237*ev,73+season*28,66);sun.color.copy(C(0xffe0af)).lerp(C(0xff612b),fire).lerp(C(0xffad6f),ev);sun.intensity=2.31+.54*fire;
+ ridges.forEach((mesh,i)=>{
+  const shade=C([0xaba7a0,0x8c9294,0x66797a,0x435f5e][i]).lerp(C([0xd58e79,0xaa716f,0x765975,0x453e58][i]),ev).lerp(C(0x934d39),fire).lerp(C(0xc6d0d1),ice*.7).lerp(fog.color,haze*.8);mesh.material.color.copy(shade)
+ });
+ temple.visible=alive;city.visible=modern;field.visible=!modern;remain.visible=t>=13;remain.position.y=-1.98*(1-S(13.1,15.67,t));
+ ruin.visible=t>=7.02&&t<9.95;ruin.position.y=-1.8*S(8.72,9.93,t);dig.visible=digging>.02;dig.scale.y=Math.max(.001,digging);
+ meadow.visible=grass>.001;meadow.scale.y=.05+grass*(.79+.42*season-.39*ice);blades.material.color.copy(C(0xffffff)).lerp(C(0xdec8ac),ev);
+ blades.material.opacity=1-ice*.81;blades.material.transparent=true;
+ for(let {sp,smoke,x,y,z,size,phase} of puffs){
+  let q=smoke?S(5.4+phase*.6,6.83,t)*(1-S(7.13+phase*.39,8.88,t)):haze;
+  sp.visible=q>.001;if(!sp.visible)continue;
+  if(smoke){
+   sp.position.set(x*.73+(t-6.84)*10,y*.8+(t-6.58)*10,z);
+   sp.scale.set(size*.87,size,1);sp.material.color.copy(C(phase>.35?0x655a53:0x81766f)).lerp(C(0xe76025),clamp((.5-y/125)*fire));
+   sp.material.opacity=q*(.85+.15*phase);sp.material.rotation=phase*TAU+t*.14
+  }else{sp.position.set(x+t*3,y*.49,z);sp.scale.set(size,size*.39,1);sp.material.opacity=q*.54}
+ }
+ ash.visible=fire>.015;ash.material.opacity=fire*.9;ash.position.set((t-6)*5,11*(t-5.8),0);
+ let [cx,cy,cz,tx,ty,tz,fov]=path(compare?0:t);
+ if(detail){[cx,cy,cz,tx,ty,tz,fov]=[0,17,37,0,1,0,46]}
+ cam.position.set(cx,cy,cz);cam.fov=fov;cam.rotation.order='YXZ';cam.rotation.set(Math.atan2(ty-cy,cz-tz)+pitch,yaw,0,'YXZ');cam.updateProjectionMatrix();
+ $('north').style.transform='rotate('+yaw+'rad)';
+ renderer.render(scene,cam);
+ const mark=[a,y,alive,compare,manual!==null,detail].join('.');
+ if(mark!==lastTag){
+  keys.forEach((b,i)=>{b.classList.toggle('active',i===a);b.setAttribute('aria-pressed',String(i===a))});
+  $('era').textContent=manual!==null&&manual!==1026&&manual!==1238&&manual!==1976&&manual!==2026?manual+'년 · '+(manual<1238?'고려':manual<1392?'고려 · 옛 절터':manual<1910?'조선':manual<1976?'옛 절터':'발굴 이후'):stageNames[a];
+  $('sub').textContent=compare?(alive?'같은 시점 · 목탑이 서 있던 자리':'같은 시점 · 오늘의 초석'):t>=7.02&&t<9?'연기가 걷힌 자리에 빈 하늘':subs[a];
+  $('year').textContent=y+'년';$('years').value=String(y);$('years').setAttribute('aria-valuetext',y+'년');
+  $('badge').textContent=alive?'추정 복원':a===4?'유구 모식도':a===3?'발굴 재구성':'장면 재구성';
+  $('compare').setAttribute('aria-pressed',String(compare));$('compare').textContent=compare?(alive?'지금 보기 · 2026':'천 년 전 보기 · 1026'):'천 년 전과 지금';
+  $('near').textContent=detail?'전체 구도':'탑터 가까이';$('near').setAttribute('aria-pressed',String(detail));
+  $('guide').textContent=compare?'비교 중 · 버튼을 다시 누르면 같은 위치에서 시대가 바뀝니다.':manual!==null?'연도 탐색 중 · 선택한 해에 가까운 대표 장면입니다.':detail?'가까이 보기 · 탑터와 초석의 배치를 살펴보세요.':'화면을 드래그해 둘러보세요. 재생은 22초이며, 소리는 직접 켤 수 있습니다.';
+  lastTag=mark
+ }
+ $('clock').textContent=t.toFixed(1).padStart(4,'0')+' / 22초'
+}
+let drawID=0;
+function schedule(){if(play||drawID)return;drawID=requestAnimationFrame(()=>{drawID=0;draw()})}
+function resize(){const w=Math.min(2160,Math.max(640,Math.round(canvas.clientWidth*Math.min(window.devicePixelRatio||1,1.6))));renderer.setSize(w,Math.round(w*9/16),false);schedule()}
+new ResizeObserver(resize).observe(canvas);resize();
+function UI(){const msg=play?'Ⅱ 일시 정지':t>=22?'↺ 다시 보기':'▶ 재생';$('play').textContent=$('fp').textContent=msg}
+let frameID=0;
+function frame(now){
+ if(!play)return;
+ let prev=t;t=clamp((now-anchor)/1000,0,22);
+ for(let [at,k] of [[.36,1],[1.23,.48],[4.21,.35],[20.2,1]])if(prev<at&&t>=at)bell(k);
+ draw();if(t<22)frameID=requestAnimationFrame(frame);else{play=false;UI()}
+}
+function pause(){cancelAnimationFrame(frameID);play=false;silence();UI()}
+function start(){if(play)return;if(t>=22||compare||detail){t=0;yaw=pitch=0}
+ manual=null;compare=detail=false;play=true;enableVolume();anchor=performance.now()-t*1000;UI();frameID=requestAnimationFrame(frame)}
+function goto(v,year=null,comparison=false){pause();manual=year;compare=comparison;detail=false;t=v;yaw=pitch=0;UI();draw()}
+$('play').onclick=$('fp').onclick=()=>play?pause():start();
+$('again').onclick=()=>{goto(0);start()};
+keys.forEach(b=>b.onclick=()=>goto(Number(b.dataset.t)));
+$('compare').onclick=()=>goto(compare&&t<5?22:4.2,null,true);
+$('near').onclick=()=>{pause();detail=!detail;compare=false;yaw=pitch=0;draw()};
+$('reset').onclick=()=>{yaw=pitch=0;detail=false;schedule()};
+$('years').oninput=e=>{const y=+e.target.value;
+ goto(y<1238?4.2:y===1238?6.45:y<1392?8.97:y<1910?9+4*(y-1392)/518:y<1976?12.97:y===1976?16.2:y<2026?16.94:22,y)};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='gyeongju_camera_24fps.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('facts').onclick=()=>{$('research').open=true;$('research').scrollIntoView({behavior:'smooth'})};
+$('full').onclick=async()=>{try{await $('stage').requestFullscreen()}catch(e){$('guide').textContent='이 브라우저에서는 전체 화면을 지원하지 않습니다. 가로 화면으로 돌려 보세요.'}};
+$('fx').onclick=()=>document.exitFullscreen();
+let pointer=null;canvas.onpointerdown=e=>{pointer={x:e.clientX,y:e.clientY,yaw,pitch};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!pointer)return;yaw=pointer.yaw+(e.clientX-pointer.x)*3.1/canvas.clientWidth;pitch=clamp(pointer.pitch+(e.clientY-pointer.y)*1.4/canvas.clientHeight,-.81,.79);schedule()};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>pointer=null;
+canvas.onkeydown=e=>{const k=e.key;if(k===' ')$('play').click();else if(k==='ArrowRight')yaw-=.11;else if(k==='ArrowLeft')yaw+=.11;else if(k==='ArrowUp')pitch=Math.min(.79,pitch+.08);else if(k==='ArrowDown')pitch=Math.max(-.81,pitch-.08);else return;e.preventDefault();schedule()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)pause()});
+t=0;draw();UI();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)start();
+}
+</script></body></html>
