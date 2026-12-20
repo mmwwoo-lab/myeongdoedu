@@ -3,6 +3,11 @@
 :root{color-scheme:dark;--bg:#101919;--muted:#b3c4be;--gold:#f3cf8c;--rule:#334240}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#243333,var(--bg) 65%);color:#faf6eb;font:16px/1.65 'Pretendard','Malgun Gothic',sans-serif;word-break:keep-all}button,a,input{touch-action:manipulation}button,a{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #50625f;background:#21302f;padding:8px 15px;border-radius:8px;line-height:1.45}button:hover,a:hover{color:#ffdc9b;border-color:#f1cc89}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffcb72;outline-offset:2px}a{color:var(--gold);text-underline-offset:4px}h1,h2,p{margin:0}h1,.era,h2{font-family:'Noto Serif KR','Nanum Myeongjo',Batang,serif}main{max-width:1216px;width:94%;margin:auto;padding:18px 0 32px}header,.line,.buttons,.timeline,.foot,.mast{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:16px}h1{letter-spacing:-.06em;font-size:clamp(22px,2.2vw,36px);font-weight:600;line-height:1.36}.mast{justify-content:flex-start;gap:16px}.seal{background:#974233;display:grid;place-content:center;padding:6px 8px;border:1px solid #f4ac84;outline:2px solid #974233;border-radius:3px;line-height:1.07;font:600 18px/1.07 Batang,serif}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.16em}.hint{font-size:14px;color:var(--muted)}.player{background:#142221;overflow:hidden;border-radius:13px;border:1px solid #465552;box-shadow:0 20px 55px #030a0a55}
 .stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(#637c93,#e6c49e);isolation:isolate;container-type:inline-size}.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.shade{inset:0;position:absolute;pointer-events:none;background:linear-gradient(180deg,#13232e66,transparent 20%,transparent 72%,#11160f8f),radial-gradient(ellipse at center,transparent 50%,#241c0e35);color:white;text-shadow:0 2px 9px #08131399}.pos{position:absolute;left:3.4%;top:5%;font-size:clamp(10px,1.25cqw,16px);font-weight:600;letter-spacing:.05em}.badge{position:absolute;top:4%;right:3%;border:1px solid #fff7db88;border-radius:4px;padding:.18em .7em;font-size:clamp(11px,1.25cqw,16px);background:#151e22a1}.caption{position:absolute;left:3.5%;bottom:5%;line-height:1.35}.era{font-size:clamp(17px,3cqw,40px);font-weight:600;letter-spacing:-.035em}.sub{font-size:clamp(11px,1.45cqw,19px);margin-top:.35em;letter-spacing:.03em}.compass{position:absolute;right:3.5%;bottom:5%;text-align:center;font-size:clamp(11px,1.25cqw,16px)}.compass i{display:block;margin:0 auto 4px;width:15px;height:26px;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);background:linear-gradient(90deg,#fff 50%,#dec49a 50%)}.panel{padding:14px 20px 17px}.line{flex-wrap:wrap}.buttons{justify-content:flex-start;gap:7px;flex-wrap:wrap}button.main{background:#f6d79b;color:#18221f;border-color:#f6d79b;min-width:105px;font-weight:700}button[aria-pressed=true],.chapters button.active{color:var(--gold);background:#342f25;border-color:#bb985f}.time{font-variant-numeric:tabular-nums;font-size:14px;color:#dfdfd4}.timeline{margin:12px 0 10px;gap:16px;font-size:14px}.timeline label{color:var(--gold);font-weight:bold;min-width:64px}input[type=range]{flex:1;min-width:50px;accent-color:var(--gold);height:21px;margin:0;cursor:pointer}.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.chapters button{font-size:14px;background:#1d2c2b;border-color:#354c48;padding:8px 4px}.chapters b{margin-right:7px;font-variant-numeric:tabular-nums}.foot{margin:14px 1px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.foot button{font-size:14px;color:#efd5a2;padding:6px 10px;background:none}details{border-top:1px solid var(--rule);margin-top:10px;padding:14px 0}summary{font-size:17px;cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;line-height:1.65;table-layout:fixed}td,th{padding:12px 15px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{color:#e9cd96;background:#1c2929}td:first-child,th:first-child{width:20%;color:#efcf94}.note,details p{font-size:15px;color:#c5d0ca;margin-top:10px}.stage:fullscreen{height:100vh;background:black;display:grid;place-items:center}.stage:fullscreen canvas{height:min(100vh,56.25vw);width:min(100vw,177.77778vh)}#exit{display:none;position:absolute;right:3%;top:17%;background:#172021bf;font-size:14px}.stage:fullscreen #exit{display:flex;gap:5px}.stage:fullscreen #exit button{font-size:13px;padding:6px}.stage:fullscreen .shade{width:min(100vw,177.77778vh);height:min(100vh,56.25vw);inset:auto}.error{position:absolute;inset:0;display:grid;place-items:center;background:#183335;text-align:center;padding:30px}.error[hidden]{display:none}
 @media(max-width:800px){.hint,header .eyebrow{display:none}.panel{padding:10px}button{font-size:14px;padding:8px 10px}.line{gap:7px}.chapters b{display:block;margin:0}.chapters button{font-size:12px;line-height:1.45}td,th{padding:8px 6px;font-size:13px}table{word-break:normal}main{width:96%;padding-top:12px}.foot{font-size:13px}.seal{font-size:14px}header{margin:0 4px 12px}.mast{gap:9px}.time{font-size:12px}button.main{min-width:88px}.timeline{gap:8px;margin:9px 0}.timeline span{font-size:12px}.pos{max-width:62%}.compass i{height:16px;width:11px}.buttons{gap:5px}.sub{max-width:73vw}.caption{bottom:6%}}@media(max-width:460px){.stage{border-radius:0}.buttons button{font-size:13px}.chapters{gap:4px}.line>.buttons:last-child{width:100%}.line>.buttons:last-child button:first-child{flex:1}.foot{gap:6px}.compass{bottom:6%}.pos{font-size:9px}.stage .badge{font-size:10px}.mast h1{font-size:20px}.eyebrow{font-size:11px}}
+[hidden]{display:none!important}
+@media(min-width:851px){main{max-width:clamp(820px,calc((100svh - 267px) * 1.77778),1216px)}.panel{padding:12px 16px}.buttons button{font-size:14px;padding:8px 11px}.time{font-size:13px}.buttons{gap:6px}}
+@media(min-width:851px) and (max-height:810px){main{padding-top:7px;max-width:clamp(800px,calc((100svh - 197px) * 1.77778),1100px)}.eyebrow{display:none}header{margin-bottom:7px}h1{font-size:24px}.seal{font-size:13px;padding:4px 6px}.panel{padding:8px 12px}.buttons button{padding:7px 10px}.timeline{margin:6px 0}.chapters button{padding:6px 2px}.foot{margin:10px 0}}
+@media(max-width:940px){.buttons button{font-size:13px;padding:8px}.time{font-size:12px}button.main{min-width:78px}.hint{font-size:12px}}
+@media(max-width:520px){.line>.buttons:last-child{width:100%}.buttons{gap:4px}.buttons button{padding:7px 6px;font-size:12px}.panel{padding:8px 7px}.time{font-size:11px}.line>.buttons:last-child button:first-child{flex:1}}
 </style></head>
 <body><main><header><div class="mast"><div class="seal" aria-label="명도">明<br>道</div><div><div class="eyebrow">명도재 &nbsp; · &nbsp; 경주 황룡사지 &nbsp; / &nbsp; 1026 — 2026</div><h1>경주의 천 년, 탑이 있던 자리</h1></div></div><div class="hint">마우스나 손가락으로 화면을 움직여 보세요</div></header>
 <div class="player">
@@ -145,10 +150,9 @@ for(let i=0;i<4;i++)for(let j=0;j<21;j++){
 }
 box(0,.08,0,28,.38,28,0xa59c82);pebble(0,.24,0,2.3,.55,0x858371,1,9);
 box(0,1.28,0,1.83,1.3,1.84,0x8b8579);pebble(0,1.86,0,1.17,.23,0x918d82,1,7);
-for(let s of [-1,1])for(let j=-4;j<=4;j++)for(let k=0;k<3;k++)pebble(s*(28+k*3),0,j*4-44,1,.36,0x98988b,.96,6);
 finish(remain);
 for(let i=-4;i<=4;i++){
- let x=i*4.5;line([x,.65,18],[x,.65,-18],.045,cream);line([18,.65,x],[-18,.65,x],.045,cream);
+ let x=i*4.5;line([x,.76,18],[x,.76,-18],.066,cream);line([18,.76,x],[-18,.76,x],.066,cream);
  for(let j=-4;j<=4;j++){box(x,.49,j*4.5,.085,.98,.085,0x5f3926);box(x,.9,j*4.5,.096,.15,.096,0xf0d8aa)}
 }
 for(let j=-3;j<=3;j++){box(-20,.6,j*6,.16,1.2,.16,0xc24921);box(-20,1.1,j*6,.9,.52,.06,cream)}
@@ -170,9 +174,9 @@ finish(always);
 for(let i=0;i<1380;i++){
  let a=R()*TAU,r=210+R()*510,x=r*Math.cos(a),z=r*Math.sin(a),h=5+R()*13;
  if(R()<.09)h+=R()*34;
- let w=6+R()*12;box(x,h/2,z,w,h,w*.73,[0xceaf8d,0xada092,0xc89b79,0x979696,0xc2b7b0][i%5],.8+R()*.25);
+ let w=6+R()*12;box(x,h/2,z,w,h,w*.73,[0xbda287,0x938894,0x967963,0x888c9d,0xb6b0b4][i%5],.8+R()*.25);
  box(x,h+.55,z,w+.3,1.1,w*.73+.3,0x6e625c);
- for(let j=3;j<h-1;j+=4)box(x,j,z+w*.365+.05,w*.8,1.4,.15,R()<.22?0xffcf74:0x625e63)
+ for(let j=3;j<h-1;j+=4)box(x,j,z+w*.365+.05,w*.8,1.4,.15,R()<.24?0xffe29a:0x514857)
 }
 finish(city);
 for(let i=0;i<135;i++){let a=R()*TAU,r=210+R()*130;box(Math.cos(a)*r,2,Math.sin(a)*r,10,4,7,0x967b5a);lathe(Math.cos(a)*r,4,Math.sin(a)*r,7.7,2,3,0x686055,4)}
@@ -236,7 +240,7 @@ void main(){
 // Blades and seed heads
 for(let i=0;i<22000;i++){
  let x=(R()-.5)*159,z=R()*143-61;if(Math.max(Math.abs(x),Math.abs(z))<14.2||Math.abs(x)<3.1)continue;
- let h=(.16+R()*.62)*(1+.46*Math.sin(x*.62+z*.18)),b=.06+.065*R();
+ let h=(.21+R()*.78)*(1+.46*Math.sin(x*.62+z*.18)),b=.06+.065*R();
  let c=[0x828945,0x727f3c,0xa39d52,0x536a36,0xb3a665][i%5];tri([x-b,-.01,z],[x+b,-.01,z],[x+h*.31,h,z+.05],c);
  if(i%5===0)tri([x+h*.21,h*.75,z],[x+h*.4,h,z],[x+h*.43,h*1.29,z],0xdbc384)
 }
@@ -256,7 +260,7 @@ for(let i=0;i<66;i++){
 }
 let emberPoints=new T.BufferGeometry(),sparks=[];for(let i=0;i<220;i++)sparks.push((R()-.5)*37,R()*45,R()*23+11);
 emberPoints.setAttribute('position',new T.Float32BufferAttribute(sparks,3));let ash=new T.Points(emberPoints,new T.PointsMaterial({color:0xffaa45,size:.27,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));scene.add(ash);
-let t=0,play=false,anchor=0,manual=null,compare=false,detail=false,yaw=0,pitch=0,ctx=null,volume=null,enabled=false,ringTimers=[],lastTag='',idle=0;
+let t=0,play=false,anchor=0,manual=null,compare=false,detail=false,yaw=0,pitch=0,ctx=null,volume=null,enabled=false,lastTag='';
 const keys=[...$('chap').children];
 function bell(strength=1){
  if(!enabled||!ctx)return;
@@ -272,7 +276,7 @@ function enableVolume(){if(volume&&enabled)volume.gain.setTargetAtTime(.87,ctx.c
 $('sound').onclick=async()=>{
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('guide').textContent='이 브라우저에서 소리를 지원하지 않습니다.';return}ctx=new AC();volume=ctx.createGain();volume.connect(ctx.destination)}
  if(ctx.state==='suspended')await ctx.resume();enabled=!enabled;
- if(enabled){enableVolume();bell(.75);if(!play&&!compare&&t===0)start()}else silence();
+ if(enabled){enableVolume();if(!play&&!compare&&t===0)start();else bell(.75)}else silence();
  $('sound').textContent=enabled?'소리 끄기':'소리 켜기';$('sound').setAttribute('aria-pressed',String(enabled))
 };
 const stageNames=['1026년 · 고려','1238년 · 몽골 침입','조선 시대 · 옛 절터','1976년 · 발굴 조사 시작','2026년 · 경주'];
@@ -333,7 +337,7 @@ let drawID=0;
 function schedule(){if(play||drawID)return;drawID=requestAnimationFrame(()=>{drawID=0;draw()})}
 function resize(){const w=Math.min(2160,Math.max(640,Math.round(canvas.clientWidth*Math.min(window.devicePixelRatio||1,1.6))));renderer.setSize(w,Math.round(w*9/16),false);schedule()}
 new ResizeObserver(resize).observe(canvas);resize();
-function UI(){const msg=play?'Ⅱ 일시 정지':t>=22?'↺ 다시 보기':'▶ 재생';$('play').textContent=$('fp').textContent=msg}
+function UI(){const msg=play?'Ⅱ 일시 정지':t>=22?'↺ 다시 보기':'▶ 재생';$('play').textContent=$('fp').textContent=msg;$('again').hidden=t>=22}
 let frameID=0;
 function frame(now){
  if(!play)return;
@@ -342,13 +346,13 @@ function frame(now){
  draw();if(t<22)frameID=requestAnimationFrame(frame);else{play=false;UI()}
 }
 function pause(){cancelAnimationFrame(frameID);play=false;silence();UI()}
-function start(){if(play)return;if(t>=22||compare||detail){t=0;yaw=pitch=0}
+function start(){if(play)return;if(t>=22||compare){t=0;yaw=pitch=0}
  manual=null;compare=detail=false;play=true;enableVolume();anchor=performance.now()-t*1000;UI();frameID=requestAnimationFrame(frame)}
 function goto(v,year=null,comparison=false){pause();manual=year;compare=comparison;detail=false;t=v;yaw=pitch=0;UI();draw()}
 $('play').onclick=$('fp').onclick=()=>play?pause():start();
 $('again').onclick=()=>{goto(0);start()};
 keys.forEach(b=>b.onclick=()=>goto(Number(b.dataset.t)));
-$('compare').onclick=()=>goto(compare&&t<5?22:4.2,null,true);
+$('compare').onclick=()=>goto(t<5?22:4.2,null,true);
 $('near').onclick=()=>{pause();detail=!detail;compare=false;yaw=pitch=0;draw()};
 $('reset').onclick=()=>{yaw=pitch=0;detail=false;schedule()};
 $('years').oninput=e=>{const y=+e.target.value;
